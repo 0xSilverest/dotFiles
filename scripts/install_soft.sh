@@ -25,20 +25,23 @@ done
 echo "Installing personal software..."
 
 wm_de=(
-    hyprland hyprpaper hyprlock hypridle waybar
+    hyprland hyprpaper hyprlock hypridle
     hyprland-fish-completion
-    rofi thunar dunst
+    thunar quickshell
+    grim slurp wl-clipboard
 )
 
 terminal_utils=(
-    kitty fish bat eza gksu ncdu ripgrep
+    kitty fish bat eza ncdu ripgrep
     ripgrep-bash-completion ripgrep-fish-completion
     bottom fzf fd neovim
+    jq nnn
 )
 
 system_utils=(
-    udiskie NetworkManager tlp powertop
-    NetworkManager-applet qt6ct
+    udiskie NetworkManager
+    NetworkManager-applet qt6ct brightnessctl
+    qt5ct gtk3-tools libnotify-tools xrandr
 )
 
 viewers=(
@@ -46,9 +49,10 @@ viewers=(
 )
 
 tools=(
-    mpv playerctl vlc ffmpeg-7 qbittorrent
-    audacity obs-studio flameshot unrar
+    mpv playerctl ffmpeg-7 qbittorrent
+    audacity obs-studio unrar
     bitwarden neovide easyeffects strawberry
+    MozillaThunderbird mpd qutebrowser
 )
 
 fonts=(
@@ -58,6 +62,10 @@ fonts=(
     google-noto-sans-cjk-fonts google-noto-coloremoji-fonts
     jetbrains-mono-fonts adobe-sourcesanspro-fonts
     droid-fonts liberation-fonts
+)
+
+laptop=(
+    tlp powertop
 )
 
 nvidia=(
@@ -85,6 +93,10 @@ softs=(
 
 packages_to_install=("${softs[@]}")
 
+case "$(hostnamectl chassis 2>/dev/null)" in
+    laptop|tablet|convertible) packages_to_install+=("${laptop[@]}") ;;
+esac
+
 if [ "$install_creative_suite" = true ]; then
     packages_to_install+=("${creative_suite[@]}")
 fi
@@ -105,7 +117,6 @@ sudo zypper in --no-confirm "${unique_packages[@]}"
 echo "Running additional setup steps..."
 
 opi codecs -n
-opi vivaldi -n
 
 fc-cache -f -v
 

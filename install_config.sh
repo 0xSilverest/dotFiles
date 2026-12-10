@@ -50,9 +50,9 @@ if [ -x "$(command -v xdg-mime)" ]; then
 
     xdg-mime default thunar.desktop inode/directory
 
-    xdg-mime default vivaldi-stable.desktop x-scheme-handler/http
-    xdg-mime default vivaldi-stable.desktop x-scheme-handler/https
-    xdg-mime default vivaldi-stable.desktop text/html
+    xdg-mime default zen.desktop x-scheme-handler/http
+    xdg-mime default zen.desktop x-scheme-handler/https
+    xdg-mime default zen.desktop text/html
 
     xdg-mime default qview.desktop image/jpeg
     xdg-mime default qview.desktop image/png
