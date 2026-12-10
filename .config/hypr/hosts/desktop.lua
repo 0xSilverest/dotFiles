@@ -26,6 +26,7 @@ end)
 hl.config({
     cursor = {
         default_monitor = "DP-2",
+        no_hardware_cursors = true,
     },
 })
 

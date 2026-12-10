@@ -65,7 +65,7 @@ fonts=(
 )
 
 laptop=(
-    tlp powertop
+    tlp powertop intel-media-driver
 )
 
 nvidia=(

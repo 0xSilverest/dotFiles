@@ -144,7 +144,6 @@ hl.config({
 
 hl.config({
     cursor = {
-        no_hardware_cursors = true,
         no_break_fs_vrr = false,
         min_refresh_rate = 24,
         hotspot_padding = 1,
