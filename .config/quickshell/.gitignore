@@ -1,0 +1,17 @@
+# agent scratch
+.agent-tmp/
+
+# logs and caches
+*.log
+*.qslog
+.cache/
+
+# editor / OS noise
+*~
+.DS_Store
+
+# python
+__pycache__/
+
+# design docs
+docs/

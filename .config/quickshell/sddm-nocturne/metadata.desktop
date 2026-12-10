@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Twilight Serpent — Nocturne
+Description=The Threshold login theme
+Author=silverest
+Type=sddm-theme
+Version=1.0
+MainScript=main.qml
+ConfigFile=theme.conf
+Theme-API=2.0
+QtVersion=6
