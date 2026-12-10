@@ -38,6 +38,17 @@ else
     echo "Warning: $QS_PAM not found, lockscreen will fall back to hyprlock"
 fi
 
+SDDM_THEME="$HOME/.config/quickshell/sddm-nocturne"
+if [ -d "$SDDM_THEME" ] && [ -d /usr/share/sddm ]; then
+    echo "Installing SDDM theme twilight-nocturne..."
+    sudo rm -rf /usr/share/sddm/themes/twilight-nocturne
+    sudo cp -r "$SDDM_THEME" /usr/share/sddm/themes/twilight-nocturne
+    sudo mkdir -p /etc/sddm.conf.d
+    printf '[Theme]\nCurrent=twilight-nocturne\n' | sudo tee /etc/sddm.conf.d/zz-twilight-nocturne.conf > /dev/null
+else
+    echo "Warning: SDDM or $SDDM_THEME missing, skipping login theme"
+fi
+
 if [ -x "$(command -v fish)" ]; then
     echo "Setting fish as default shell..."
     grep -qxF /usr/bin/fish /etc/shells || echo /usr/bin/fish | sudo tee -a /etc/shells
