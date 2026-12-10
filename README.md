@@ -15,12 +15,12 @@ Georgi Karadenizov : ![Wallpaper](https://www.artstation.com/artwork/LRPJBP)
 | Tools | Software |
 | --- | --- |
 | WM | [Hyprland](.config/hypr) |
-| StatusBar | [Waybar](.config/waybar) |
+| Shell UI | Quickshell (separate repo) |
 | Terminal | [Kitty](.config/kitty) |
 | Shell | [fish](.config/fish) |
 | Editor | [Neovim](.config/nvim) |
-| File Manager | [Thunar](.config/gtk3.0) |
-| Launcher | [rofi](.config/rofi/) |
+| File Manager | [Thunar](.config/gtk-3.0) |
+| Launcher | Quickshell (separate repo) |
 
 ### Fixes
 

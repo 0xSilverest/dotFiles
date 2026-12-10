@@ -9,14 +9,11 @@ BIN_DIR="$HOME/bin"
 
 CONFIGS=(
     hypr
-    waybar
     easyeffects
     qt6ct
     fish
     strawberry
-    rofi
     kitty
-    dunst
     gtk-3.0
     gtk-4.0
     omf
@@ -99,6 +96,18 @@ sync_dotfiles() {
         echo "  synced $config"
     done
 
+    if [ -d "$DOT_FILES_DIR/home" ]; then
+        local home_file
+        for home_file in "$DOT_FILES_DIR"/home/.[!.]* "$DOT_FILES_DIR"/home/*; do
+            [ -e "$home_file" ] || continue
+            local live="$HOME/$(basename "$home_file")"
+            if [ -f "$live" ] && ! same_link "$live" "$home_file"; then
+                cp "$live" "$home_file"
+                echo "  synced ~/$(basename "$home_file")"
+            fi
+        done
+    fi
+
     mkdir -p "$DOT_FILES_DIR/.config/nvim/"
     cp "$CONFIG_DIR/nvim/init.lua" "$DOT_FILES_DIR/.config/nvim/init.lua"
     rsync -a --delete "$CONFIG_DIR/nvim/lua/" "$DOT_FILES_DIR/.config/nvim/lua/"
@@ -149,13 +158,20 @@ restore_dotfiles() {
     done
 
     link_host_profile "$CONFIG_DIR/hypr/hosts" "$CONFIG_DIR/hypr/hosts/local.lua" "lua"
-    link_host_profile "$CONFIG_DIR/waybar/hosts" "$CONFIG_DIR/waybar/hosts/local.json" "json"
     link_host_profile "$CONFIG_DIR/hypr/hyprpaper-hosts" "$CONFIG_DIR/hypr/hyprpaper.conf" "conf"
     link_host_profile "$CONFIG_DIR/hypr/hyprlock-hosts" "$CONFIG_DIR/hypr/hyprlock.conf" "conf"
 
     mkdir -p "$CONFIG_DIR/nvim"
     create_symlink "$DOT_FILES_DIR/.config/nvim/init.lua" "$CONFIG_DIR/nvim/init.lua"
     create_symlink "$DOT_FILES_DIR/.config/nvim/lua"      "$CONFIG_DIR/nvim/lua"
+
+    if [ -d "$DOT_FILES_DIR/home" ]; then
+        for file in "$DOT_FILES_DIR"/home/.[!.]* "$DOT_FILES_DIR"/home/*; do
+            [ -e "$file" ] || continue
+            create_symlink "$file" "$HOME/$(basename "$file")"
+        done
+        echo "  restored home dotfiles"
+    fi
 
     mkdir -p "$BIN_DIR"
     if [ -d "$DOT_FILES_DIR/bin" ]; then
