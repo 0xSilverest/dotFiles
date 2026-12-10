@@ -204,3 +204,10 @@ test -r '/home/silverest/.opam/opam-init/init.fish' && source '/home/silverest/.
 
 set -gx SDKMAN_DIR "$HOME/.sdkman"
 set -gx PATH "$HOME/.sdkman/candidates/java/current/bin" $PATH
+
+# pnpm
+set -gx PNPM_HOME '/home/silverest/.local/share/pnpm'
+if not string match -q -- "$PNPM_HOME/bin" $PATH
+  set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end
