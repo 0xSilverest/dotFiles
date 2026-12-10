@@ -1,0 +1,23 @@
+#!/bin/bash
+set -u
+
+if [[ "${1:-}" == "--preview" ]]; then
+    exec quickshell --no-duplicate --path "$HOME/.config/quickshell/lockscreen/preview.qml"
+fi
+
+if [[ ! -r /etc/pam.d/common-auth ]]; then
+    exec hyprlock
+fi
+
+exec 9>"${XDG_RUNTIME_DIR:?}/twilight-serpent-lock.lock"
+flock -n 9 || exit 0
+
+if pidof hyprlock >/dev/null; then
+    exit 0
+fi
+
+quickshell --no-duplicate --path "$HOME/.config/quickshell/lockscreen/shell.qml"
+lock_status=$?
+if [[ "$lock_status" -ne 0 ]]; then
+    exec hyprlock
+fi

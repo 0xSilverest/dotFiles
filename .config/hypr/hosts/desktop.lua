@@ -13,11 +13,14 @@ hl.monitor({
     scale = "1",
 })
 
+hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("__NV_DISABLE_EXPLICIT_SYNC", "1")
+hl.env("VK_ICD_FILENAMES", "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json")
+
 hl.on("hyprland.start", function()
     hl.exec_cmd("xrandr --output DP-2 --primary")
-    hl.exec_cmd("dbus-update-activation-environment --systemd --all && /usr/libexec/xdg-desktop-portal -r")
     hl.exec_cmd("systemctl --user start filechooser-portal.service")
-    hl.exec_cmd("~/bin/zzz-overlay > /tmp/zzz-overlay.log 2>&1")
 end)
 
 hl.config({
@@ -33,20 +36,6 @@ hl.workspace_rule({ workspace = "6", monitor = "DP-2", default_name = "Ψ" })
 
 hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-2", default_name = "δ", default = true })
 hl.workspace_rule({ workspace = "5", monitor = "HDMI-A-2", default_name = "ε" })
-
-hl.window_rule({
-    name = "windowrule-14",
-    match = { class = "^(discord)$" },
-    workspace = "5",
-    monitor = "HDMI-A-2",
-})
-
-hl.window_rule({
-    name = "windowrule-15",
-    match = { class = "^(teams-for-linux)$" },
-    workspace = "5",
-    monitor = "HDMI-A-2",
-})
 
 hl.bind("SUPER + ALT + S", hl.dsp.workspace.move({ monitor = "HDMI-A-2" }))
 hl.bind("SUPER + ALT + D", hl.dsp.workspace.move({ monitor = "DP-2" }))

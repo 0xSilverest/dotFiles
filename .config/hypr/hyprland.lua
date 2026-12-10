@@ -12,21 +12,20 @@ hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 hl.env("GDK_SCALE", "1")
 hl.env("QT_SCALE_FACTOR", "1")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("__NV_PRIME_RENDER_OFFLOAD", "1")
-hl.env("VK_ICD_FILENAMES", "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("dbus-update-activation-environment --systemd --all && /usr/libexec/xdg-desktop-portal -r")
+    hl.exec_cmd("quickshell --daemonize --no-duplicate --path ~/.config/quickshell/shell.qml")
+    hl.exec_cmd("quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("dunst")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("easyeffects --gapplication-service")
     hl.exec_cmd("mpd")
     hl.exec_cmd("clipse -listen")
+    hl.exec_cmd("thunderbird")
+    hl.exec_cmd("gtk-launch teams-for-linux")
 end)
 
 -- hl.exec_cmd('mpvpaper -o "loop-file=inf --hwdec=nvdec --gpu-context=wayland --no-audio" HDMI-A-2 /home/silverest/Pictures/alice_thymefield.mp4')
@@ -102,7 +101,6 @@ hl.config({
 })
 
 hl.curve("myBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
-hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
 
 hl.animation({ leaf = "windows", enabled = true, speed = 7, bezier = "myBezier" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 7, bezier = "default", style = "popin 80%" })
@@ -111,15 +109,6 @@ hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "defaul
 hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 6, bezier = "default", style = "slidevert" })
-
-hl.config({
-    dwindle = {
-        preserve_split = true,
-        smart_split = false,
-        smart_resizing = true,
-        split_width_multiplier = 1.0,
-    },
-})
 
 hl.config({
     master = {
@@ -175,6 +164,34 @@ hl.config({
 })
 
 hl.workspace_rule({ workspace = "special:dropdown", gaps_out = 60, gaps_in = 10 })
+hl.workspace_rule({ workspace = "special:mail", gaps_out = 60, gaps_in = 10 })
+hl.workspace_rule({ workspace = "special:teams", gaps_out = 60, gaps_in = 10 })
+hl.workspace_rule({ workspace = "special:chat", gaps_out = 60, gaps_in = 10 })
+hl.workspace_rule({ workspace = "special:music", gaps_out = 60, gaps_in = 10 })
+
+hl.window_rule({
+    name = "thunderbird-special",
+    match = { class = "^(thunderbird|thunderbird-esr)$" },
+    workspace = "special:mail",
+})
+
+hl.window_rule({
+    name = "teams-special",
+    match = { class = "^(teams-for-linux)$" },
+    workspace = "special:teams",
+})
+
+hl.window_rule({
+    name = "discord-special",
+    match = { class = "^(discord)$" },
+    workspace = "special:chat",
+})
+
+hl.window_rule({
+    name = "strawberry-special",
+    match = { class = "^(strawberry|org\\.strawberrymusicplayer\\.strawberry)$" },
+    workspace = "special:music",
+})
 
 hl.window_rule({
     name = "windowrule-1",
@@ -240,15 +257,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "windowrule-10",
-    match = { class = "^(rofi)$" },
-    float = true,
-    center = true,
-    stay_focused = true,
-    dim_around = true,
-})
-
-hl.window_rule({
     name = "windowrule-11",
     match = { class = "^(jetbrains-idea)$" },
     workspace = "2",
@@ -268,26 +276,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "windowrule-16",
-    match = { class = "^(thunderbird-esr)$" },
-    workspace = "5",
-})
-
-hl.window_rule({
-    name = "windowrule-17",
-    match = { class = "^(thunderbird)$" },
-    workspace = "5",
-})
-
-hl.window_rule({
     name = "windowrule-18",
     match = { class = "^(desktop_window)$" },
-    workspace = "special:ignore",
-})
-
-hl.window_rule({
-    name = "windowrule-19",
-    match = { class = "^(dunst)$" },
     workspace = "special:ignore",
 })
 
@@ -309,19 +299,26 @@ hl.window_rule({
     opacity = "1.0 1.0",
 })
 
+hl.bind("SUPER + I", hl.dsp.workspace.toggle_special("mail"))
+hl.bind("SUPER + O", hl.dsp.workspace.toggle_special("teams"))
+hl.bind("SUPER + SHIFT + I", hl.dsp.window.move({ workspace = "special:mail", follow = false }))
+hl.bind("SUPER + SHIFT + O", hl.dsp.window.move({ workspace = "special:teams", follow = false }))
+hl.bind("SUPER + U", hl.dsp.workspace.toggle_special("chat"))
+hl.bind("SUPER + SHIFT + U", hl.dsp.window.move({ workspace = "special:chat", follow = false }))
+hl.bind("SUPER + Y", hl.dsp.workspace.toggle_special("music"))
+hl.bind("SUPER + SHIFT + Y", hl.dsp.window.move({ workspace = "special:music", follow = false }))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("hyprctl kill"))
-hl.bind("SUPER + F", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("rofi -show window"))
-hl.bind("SUPER + R", hl.dsp.exec_cmd("rofi -show run"))
-hl.bind("SUPER + X", hl.dsp.exec_cmd("rofi-power-menu"))
-hl.bind("SUPER + C", hl.dsp.exec_cmd("copyq show"))
-hl.bind("SUPER + B", hl.dsp.exec_cmd("rofi-url"))
+hl.bind("SUPER + F", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher apps || env QS_LAUNCHER_MODE=apps quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher windows || env QS_LAUNCHER_MODE=windows quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher run || env QS_LAUNCHER_MODE=run quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
+hl.bind("SUPER + X", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher session || env QS_LAUNCHER_MODE=session quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher web || env QS_LAUNCHER_MODE=web quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
 
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind("CTRL + ALT + K", hl.dsp.exec_cmd("pkill waybar; sleep 0.3; waybar"))
-hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("pkill waybar"))
+hl.bind("CTRL + ALT + K", hl.dsp.exec_cmd("quickshell kill --path ~/.config/quickshell/shell.qml; sleep 0.3; quickshell --daemonize --no-duplicate --path ~/.config/quickshell/shell.qml"))
+hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("quickshell kill --path ~/.config/quickshell/shell.qml"))
 
 hl.bind("CTRL + SUPER + B", hl.dsp.exec_cmd("qutebrowser"))
 hl.bind("CTRL + SUPER + N", hl.dsp.exec_cmd("kitty -e nnn"))
@@ -339,10 +336,12 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5%"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"))
 
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("smart-playerctl play-pause"))
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("smart-playerctl next"))
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("smart-playerctl previous"))
-hl.bind("XF86AudioStop", hl.dsp.exec_cmd("smart-playerctl stop"))
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne media play-pause || playerctl play-pause"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne media next || playerctl next"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne media previous || playerctl previous"))
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne media stop || playerctl stop"))
+
+hl.bind("SUPER + SHIFT + Space", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne panel media"))
 
 hl.bind("SUPER + Space", hl.dsp.layout("orientationnext"))
 hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "e+1" }))
@@ -409,11 +408,8 @@ hl.bind("SUPER + D", hl.dsp.focus({ monitor = "r" }))
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ monitor = "l" }))
 hl.bind("SUPER + SHIFT + D", hl.dsp.window.move({ monitor = "r" }))
 
-hl.bind("SUPER + CTRL + SHIFT + R", hl.dsp.exec_cmd("hyprctl keyword monitor ,preferred,auto,1"))
-
 -- ── ChronoTask ─────────────────────────────────────────
--- SUPER+P: pick a routine and start the overlay (rofi menu).
-hl.bind("SUPER + P", hl.dsp.exec_cmd('chrono-overlay "$(chrono-overlay --list | rofi -dmenu -p Routine)"'))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/launcher/shell.qml call launcher routines || env QS_LAUNCHER_MODE=routines quickshell --daemonize --no-duplicate --path ~/.config/quickshell/launcher/shell.qml"))
 -- SUPER+SHIFT+P: enter timer-control mode, then press a key below; Esc/Enter exits.
 hl.bind("SUPER + SHIFT + P", hl.dsp.submap("chrono"))
 
@@ -428,3 +424,5 @@ hl.define_submap("chrono", function()
     hl.bind("escape", hl.dsp.submap("reset"))
     hl.bind("Return", hl.dsp.submap("reset"))
 end)
+
+hl.bind("SUPER + N", hl.dsp.exec_cmd("quickshell ipc --path ~/.config/quickshell/shell.qml call nocturne letters"))
