@@ -9,6 +9,7 @@ BIN_DIR="$HOME/bin"
 
 CONFIGS=(
     hypr
+    quickshell
     easyeffects
     qt6ct
     fish

@@ -29,6 +29,15 @@ fi
 
 echo "Setting up additional configurations..."
 
+QS_PAM="$HOME/.config/quickshell/lockscreen/pam/quickshell-lock"
+if [ -f "$QS_PAM" ]; then
+    echo "Installing quickshell lockscreen PAM stack..."
+    sudo install -m 644 "$QS_PAM" /etc/pam.d/quickshell-lock
+    sudo install -d -m 700 -o "$USER" -g root /var/lib/quickshell-faillock
+else
+    echo "Warning: $QS_PAM not found, lockscreen will fall back to hyprlock"
+fi
+
 if [ -x "$(command -v fish)" ]; then
     echo "Setting fish as default shell..."
     grep -qxF /usr/bin/fish /etc/shells || echo /usr/bin/fish | sudo tee -a /etc/shells
