@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Rectangle {
     id: root
-    color: "#111015"
+    color: Nocturne.abyss
     property bool motionEnabled: true
     property bool goldFlowers: true
     property bool busy: false
@@ -14,10 +15,10 @@ Rectangle {
     property string message: ""
     property real drift: 0
     property date now: new Date()
-    readonly property color gold: "#e6c385"
-    readonly property color violet: "#b3a0ce"
-    readonly property color ivory: "#e5ddd1"
-    readonly property color ash: "#8e8298"
+    readonly property color gold: Nocturne.gold
+    readonly property color violet: Nocturne.lavender
+    readonly property color ivory: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property real unit: Math.min(width / 1600, height / 900)
     focus: true
 
@@ -128,8 +129,8 @@ Rectangle {
         }
         background: Rectangle {
             radius: 9
-            color: control.down ? "#332936" : control.hovered ? "#29212e" : "#1a161f"
-            border.color: control.activeFocus || control.accented ? "#8c734d" : "#403448"
+            color: control.down ? Nocturne.surface3 : control.hovered ? Nocturne.surface2 : Nocturne.bg
+            border.color: control.activeFocus || control.accented ? Nocturne.goldDeep : Nocturne.plum
         }
     }
 
@@ -147,12 +148,12 @@ Rectangle {
                 var c = getContext("2d");
                 c.reset();
                 var haze = c.createRadialGradient(410, 500, 20, 410, 500, 720);
-                haze.addColorStop(0, "#2c2233");
-                haze.addColorStop(0.55, "#19141f");
-                haze.addColorStop(1, "#111015");
+                haze.addColorStop(0, Nocturne.surface2);
+                haze.addColorStop(0.55, Nocturne.bg);
+                haze.addColorStop(1, Nocturne.abyss);
                 c.fillStyle = haze;
                 c.fillRect(0, 0, width, height);
-                c.strokeStyle = "#332736";
+                c.strokeStyle = Nocturne.surface3;
                 c.lineWidth = 1;
                 c.beginPath();
                 c.moveTo(80, 159); c.lineTo(950, 159);
@@ -161,7 +162,7 @@ Rectangle {
                 for (var i = 0; i < 220; ++i) {
                     var x = ((i * 127.31) % 1600);
                     var y = ((i * 71.71) % 900);
-                    c.fillStyle = i % 3 ? "#251e2b" : "#302331";
+                    c.fillStyle = i % 3 ? Nocturne.surface1 : Nocturne.surface2;
                     c.fillRect(x, y, 1, 1);
                 }
             }
@@ -239,13 +240,13 @@ Rectangle {
                 }
             }
         }
-        Rectangle { x: 860; y: 494; width: 1; height: 153; color: "#695239" }
+        Rectangle { x: 860; y: 494; width: 1; height: 153; color: Nocturne.goldDeep }
         Note { x: 797; y: 670; text: "BETWEEN\nDAY & NIGHT"; lineHeight: 1.7; font.pixelSize: 9 }
         Rectangle {
             x: 0; y: 792; width: 790; height: 108
             gradient: Gradient {
-                GradientStop { position: 0; color: "#00111015" }
-                GradientStop { position: 1; color: "#111015" }
+                GradientStop { position: 0; color: Qt.alpha(Nocturne.abyss, 0) }
+                GradientStop { position: 1; color: Nocturne.abyss }
             }
         }
         Text {
@@ -288,7 +289,7 @@ Rectangle {
                 font.family: "Liberation Mono"
                 font.pixelSize: 14
                 leftPadding: 0
-                background: Rectangle { color: "transparent"; Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: account.activeFocus ? root.gold : "#4b3a50" } }
+                background: Rectangle { color: "transparent"; Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: account.activeFocus ? root.gold : Nocturne.plum } }
                 KeyNavigation.tab: password
                 onAccepted: password.forceActiveFocus()
             }
@@ -301,7 +302,7 @@ Rectangle {
                 width: parent.width
                 height: 43
                 placeholderText: "Password"
-                placeholderTextColor: "#74667e"
+                placeholderTextColor: Nocturne.muted
                 echoMode: root.revealPassword ? TextInput.Normal : TextInput.Password
                 color: root.ivory
                 leftPadding: 0
@@ -309,7 +310,7 @@ Rectangle {
                 font.family: "Liberation Mono"
                 font.pixelSize: 14
                 focus: true
-                background: Rectangle { color: "transparent"; Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: password.activeFocus ? root.gold : "#4b3a50" } }
+                background: Rectangle { color: "transparent"; Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: password.activeFocus ? root.gold : Nocturne.plum } }
                 onTextEdited: { if (root.responseVisible) root.responseVisible = false; }
                 onAccepted: root.submit()
                 Keys.onEscapePressed: root.dismiss()
@@ -378,7 +379,7 @@ Rectangle {
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: 1
-                        color: sessionCombo.activeFocus || sessionCombo.hovered ? root.gold : "#4b3a50"
+                        color: sessionCombo.activeFocus || sessionCombo.hovered ? root.gold : Nocturne.plum
                     }
                 }
                 delegate: ItemDelegate {
@@ -388,14 +389,14 @@ Rectangle {
                     height: 38
                     highlighted: sessionCombo.highlightedIndex === index
                     contentItem: Text { renderType: Text.CurveRendering; text: name; color: root.ivory; font: sessionCombo.font; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }
-                    background: Rectangle { radius: 6; color: parent.highlighted ? "#35293e" : "transparent" }
+                    background: Rectangle { radius: 6; color: parent.highlighted ? Nocturne.surface3 : "transparent" }
                 }
                 popup: Popup {
                     y: sessionCombo.height + 5
                     width: sessionCombo.width
                     padding: 5
                     implicitHeight: Math.min(contentItem.implicitHeight + 10, 200)
-                    background: Rectangle { radius: 9; color: "#211a26"; border.color: "#675238" }
+                    background: Rectangle { radius: 9; color: Nocturne.surface1; border.color: Nocturne.goldDeep }
                     contentItem: ListView {
                         clip: true
                         implicitHeight: contentHeight
@@ -415,7 +416,7 @@ Rectangle {
             y: 725
             height: 1
             width: 360
-            color: "#403448"
+            color: Nocturne.plum
             Rectangle {
                 width: 60; height: 1; color: root.gold
                 NumberAnimation on x { from: 0; to: 300; duration: 700; loops: Animation.Infinite; running: root.busy }
@@ -448,28 +449,28 @@ Rectangle {
                 anchors.fill: parent
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: "#001a171b" }
-                    GradientStop { position: 0.12; color: "#f0262225" }
-                    GradientStop { position: 0.85; color: "#f0262225" }
-                    GradientStop { position: 1; color: "#001a171b" }
+                    GradientStop { position: 0; color: Qt.alpha(Nocturne.bg, 0) }
+                    GradientStop { position: 0.12; color: Qt.alpha(Nocturne.surface1, 0.94) }
+                    GradientStop { position: 0.85; color: Qt.alpha(Nocturne.surface1, 0.94) }
+                    GradientStop { position: 1; color: Qt.alpha(Nocturne.bg, 0) }
                 }
             }
             Rectangle {
                 x: 26; y: 0; width: 476; height: 1
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: "#00e6c385" }
-                    GradientStop { position: 0.45; color: "#cce6c385" }
-                    GradientStop { position: 1; color: "#00e6c385" }
+                    GradientStop { position: 0; color: Qt.alpha(Nocturne.gold, 0) }
+                    GradientStop { position: 0.45; color: Qt.alpha(Nocturne.gold, 0.8) }
+                    GradientStop { position: 1; color: Qt.alpha(Nocturne.gold, 0) }
                 }
             }
             Rectangle {
                 x: 26; y: parent.height - 1; width: 476; height: 1
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: "#00e6c385" }
-                    GradientStop { position: 0.6; color: "#66e6c385" }
-                    GradientStop { position: 1; color: "#00e6c385" }
+                    GradientStop { position: 0; color: Qt.alpha(Nocturne.gold, 0) }
+                    GradientStop { position: 0.6; color: Qt.alpha(Nocturne.gold, 0.4) }
+                    GradientStop { position: 1; color: Qt.alpha(Nocturne.gold, 0) }
                 }
             }
             Note { x: 58; y: 25; text: "黄昏  /  ACCESS SEALED"; color: root.gold; font.pixelSize: 10 }
@@ -480,10 +481,10 @@ Rectangle {
                 font.family: "Noto Serif"
                 font.pixelSize: 33
                 renderType: Text.CurveRendering
-                color: "#f2d69f"
+                color: Nocturne.gold
             }
             Note { x: 58; y: 112; width: 412; text: "Password not accepted. Try again."; font.pixelSize: 11; font.letterSpacing: 0; wrapMode: Text.Wrap }
-            Note { x: 58; y: 166; text: "PRESS A KEY TO BREAK THE SEAL"; font.pixelSize: 9; color: "#b39769" }
+            Note { x: 58; y: 166; text: "PRESS A KEY TO BREAK THE SEAL"; font.pixelSize: 9; color: Nocturne.goldDim }
             Timer {
                 id: scrambleTimer
                 interval: 45
@@ -518,7 +519,7 @@ Rectangle {
             }
         }
 
-        Rectangle { x: 80; y: 839; width: 1442; height: 1; color: "#352a3c" }
+        Rectangle { x: 80; y: 839; width: 1442; height: 1; color: Nocturne.surface3 }
         Note { x: 80; y: 861; text: "TWILIGHT SERPENT  /  NOCTURNE"; font.pixelSize: 9 }
         QuietButton { x: 1270; y: 851; width: 110; height: 31; text: "↻"; Accessible.name: "Restart"; enabled: sddm.canReboot; onClicked: root.powerAction = "restart" }
         QuietButton { x: 1391; y: 851; width: 131; height: 31; text: "⏻"; Accessible.name: "Shut down"; enabled: sddm.canPowerOff; onClicked: root.powerAction = "shutdown" }
@@ -526,7 +527,7 @@ Rectangle {
         Rectangle {
             anchors.fill: parent
             visible: root.powerAction !== ""
-            color: "#66111015"
+            color: Qt.alpha(Nocturne.abyss, 0.4)
             MouseArea { anchors.fill: parent; onClicked: root.dismiss() }
             FocusScope {
                 objectName: "powerDialog"
@@ -538,10 +539,10 @@ Rectangle {
                     anchors.fill: parent
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: "#00251f24" }
-                        GradientStop { position: 0.12; color: "#f0251f24" }
-                        GradientStop { position: 0.88; color: "#f0251f24" }
-                        GradientStop { position: 1; color: "#00251f24" }
+                        GradientStop { position: 0; color: Qt.alpha(Nocturne.surface1, 0) }
+                        GradientStop { position: 0.12; color: Qt.alpha(Nocturne.surface1, 0.94) }
+                        GradientStop { position: 0.88; color: Qt.alpha(Nocturne.surface1, 0.94) }
+                        GradientStop { position: 1; color: Qt.alpha(Nocturne.surface1, 0) }
                     }
                 }
                 Repeater {
@@ -553,14 +554,14 @@ Rectangle {
                         height: 1
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: "#00b39769" }
-                            GradientStop { position: 0.5; color: "#99b39769" }
-                            GradientStop { position: 1; color: "#00b39769" }
+                            GradientStop { position: 0; color: Qt.alpha(Nocturne.goldDim, 0) }
+                            GradientStop { position: 0.5; color: Qt.alpha(Nocturne.goldDim, 0.6) }
+                            GradientStop { position: 1; color: Qt.alpha(Nocturne.goldDim, 0) }
                         }
                     }
                 }
-                Note { y: 25; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "TWILIGHT SERPENT  /  " + (root.powerAction === "restart" ? "BEGIN ANEW" : "NIGHTFALL"); color: "#b39769"; font.pixelSize: 9 }
-                Text { y: 53; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.powerAction === "restart" ? "Begin again?" : "Let the night rest?"; font.family: "Noto Serif"; font.pixelSize: 32; renderType: Text.CurveRendering; color: "#f0d49c" }
+                Note { y: 25; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "TWILIGHT SERPENT  /  " + (root.powerAction === "restart" ? "BEGIN ANEW" : "NIGHTFALL"); color: Nocturne.goldDim; font.pixelSize: 9 }
+                Text { y: 53; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.powerAction === "restart" ? "Begin again?" : "Let the night rest?"; font.family: "Noto Serif"; font.pixelSize: 32; renderType: Text.CurveRendering; color: Nocturne.gold }
                 Note { y: 110; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.powerAction === "restart" ? "Restart this computer." : "Shut down this computer."; font.letterSpacing: 0; font.pixelSize: 12 }
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter

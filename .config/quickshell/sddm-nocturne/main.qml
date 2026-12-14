@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Window
+import "palette"
 
 Rectangle {
     id: root
     objectName: "sddmDisplay"
-    color: "#111015"
+    color: Nocturne.abyss
     property string displayName: Screen.name
     readonly property string preferredScreenName: typeof config !== "undefined" && config.LoginScreen ? config.LoginScreen : "DP-2"
     readonly property string loginScreenName: {

@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Rectangle {
     id: root
@@ -13,9 +14,9 @@ Rectangle {
     implicitWidth: 304
     implicitHeight: header.height + (items.length ? rows.implicitHeight : 26) + 12
     radius: 18
-    color: "#1b1820"
+    color: Nocturne.bg
     border.width: 1
-    border.color: "#403448"
+    border.color: Nocturne.goldDim
     focus: true
 
     function closeMenu() {
@@ -95,8 +96,8 @@ Rectangle {
         id: header
         width: parent.width
         height: 44
-        DeckText { x: 18; y: 14; text: "TRAY"; color: "#e6c385"; font.pixelSize: 9; font.letterSpacing: 2 }
-        DeckText { anchors.right: parent.right; anchors.rightMargin: 18; y: 14; text: root.tally; color: "#857c91"; font.pixelSize: 9 }
+        DeckText { x: 18; y: 14; text: "TRAY"; color: Nocturne.gold; font.pixelSize: 9; font.letterSpacing: 2 }
+        DeckText { anchors.right: parent.right; anchors.rightMargin: 18; y: 14; text: root.tally; color: Nocturne.muted; font.pixelSize: 9 }
         Rectangle {
             x: 18
             y: 36
@@ -104,9 +105,9 @@ Rectangle {
             height: 1
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: "#00e6c385" }
-                GradientStop { position: 0.5; color: "#cce6c385" }
-                GradientStop { position: 1; color: "#00e6c385" }
+                GradientStop { position: 0; color: Qt.alpha(Nocturne.gold, 0) }
+                GradientStop { position: 0.5; color: Qt.alpha(Nocturne.gold, 0.8) }
+                GradientStop { position: 1; color: Qt.alpha(Nocturne.gold, 0) }
             }
         }
     }
@@ -130,7 +131,7 @@ Rectangle {
                         width: parent.width - 16
                         height: 46
                         radius: 9
-                        color: rowHover.hovered || root.expandedId === rowBlock.modelData.id ? "#241f2b" : "transparent"
+                        color: rowHover.hovered || root.expandedId === rowBlock.modelData.id ? Nocturne.surface1 : "transparent"
                         Behavior on color { ColorAnimation { duration: 120 } }
                     }
                     Image {
@@ -149,7 +150,7 @@ Rectangle {
                         y: Math.round((row.height - implicitHeight) / 2)
                         width: row.width - 96
                         text: rowBlock.modelData.title || rowBlock.modelData.id
-                        color: "#e5ddd1"
+                        color: Nocturne.fg
                         font.family: "Noto Serif"
                         font.pixelSize: 14
                         elide: Text.ElideRight
@@ -160,7 +161,7 @@ Rectangle {
                         width: row.width - 96
                         visible: text.length > 0
                         text: rowBlock.modelData.tooltipTitle || ""
-                        color: "#8d8198"
+                        color: Nocturne.muted
                         font.family: "Liberation Mono"
                         font.pixelSize: 9
                         elide: Text.ElideRight
@@ -171,7 +172,7 @@ Rectangle {
                         anchors.rightMargin: 18
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.expandedId === rowBlock.modelData.id ? "⌄" : "›"
-                        color: "#e6c385"
+                        color: Nocturne.gold
                         font.pixelSize: 17
                     }
                     HoverHandler { id: rowHover }
@@ -204,7 +205,7 @@ Rectangle {
                     x: 18
                     width: parent.width - 36
                     height: 1
-                    color: "#312a39"
+                    color: Nocturne.surface3
                 }
                 Column {
                     width: parent.width
@@ -216,7 +217,7 @@ Rectangle {
                             x: 54
                             anchors.verticalCenter: parent.verticalCenter
                             text: "‹  Back"
-                            color: "#b39769"
+                            color: Nocturne.goldDim
                             font.family: "Liberation Mono"
                             font.pixelSize: 10
                         }
@@ -262,7 +263,7 @@ Rectangle {
                                 height: 26
                                 radius: 6
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "#292330"
+                                color: Nocturne.surface2
                             }
                             Rectangle {
                                 visible: entry.modelData.isSeparator === true
@@ -270,7 +271,7 @@ Rectangle {
                                 width: parent.width - 76
                                 height: 1
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "#332b3c"
+                                color: Nocturne.surface3
                             }
                             Image {
                                 visible: !entry.modelData.isSeparator && Boolean(entry.modelData.icon)
@@ -288,7 +289,7 @@ Rectangle {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: parent.width - x - (entry.modelData.hasChildren || entry.modelData.buttonType ? 44 : 24)
                                 text: entry.modelData.isSeparator ? "" : entry.modelData.text
-                                color: entry.modelData.enabled === false ? "#6e657d" : "#d8cfc4"
+                                color: entry.modelData.enabled === false ? Nocturne.muted : Nocturne.fg
                                 font.family: "Liberation Mono"
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -299,7 +300,7 @@ Rectangle {
                                 anchors.rightMargin: 22
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "›"
-                                color: "#b39769"
+                                color: Nocturne.goldDim
                                 font.pixelSize: 15
                             }
                             Rectangle {
@@ -310,9 +311,9 @@ Rectangle {
                                 width: 12
                                 height: 12
                                 radius: 3
-                                color: entry.modelData.checkState === Qt.Checked ? "#e6c385" : "transparent"
+                                color: entry.modelData.checkState === Qt.Checked ? Nocturne.gold : "transparent"
                                 border.width: 1
-                                border.color: "#b39769"
+                                border.color: Nocturne.goldDim
                             }
                             MouseArea {
                                 id: entryMouse
@@ -332,8 +333,8 @@ Rectangle {
                             height: 22
                             visible: entries.contentHeight > entries.height
                             gradient: Gradient {
-                                GradientStop { position: 0; color: "#001b1820" }
-                                GradientStop { position: 1; color: "#ff1b1820" }
+                                GradientStop { position: 0; color: Qt.alpha(Nocturne.bg, 0) }
+                                GradientStop { position: 1; color: Nocturne.bg }
                             }
                         }
                     }

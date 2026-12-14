@@ -7,6 +7,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Wayland
 import QtQuick
 import "Media.js" as Media
+import "palette"
 
 ShellRoot {
     id: shell
@@ -394,7 +395,7 @@ ShellRoot {
             title: "Twilight Serpent · Nocturne"
             implicitWidth: 1480
             implicitHeight: 620
-            color: "#111015"
+            color: Nocturne.abyss
             DailySurface { id: daily; anchors.fill: parent; context: shell; Component.onCompleted: shell.dailySurface = this }
 
         }

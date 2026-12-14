@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import QtTest
-import "." as Nocturne
+import "." as Local
 
 ShellRoot {
     FloatingWindow {
@@ -20,7 +20,7 @@ ShellRoot {
             property int invoked: 0
             function invoke() { invoked++; }
         }
-        Nocturne.NotificationCard {
+        Local.NotificationCard {
             id: card
             width: 300
             center: mockCenter

@@ -1,7 +1,5 @@
 #!/bin/bash
 
-CACHE_FILE="/tmp/polybar_sink_cache.txt"
-
 AVAILABLE_SINKS=$(pactl list short sinks | grep -v 'easyeffects_sink' | awk '{print $2}')
 
 SINKS=($AVAILABLE_SINKS)
@@ -22,16 +20,10 @@ pactl set-default-sink $NEXT_SINK
 
 if [[ "$NEXT_SINK" == *"hdmi-stereo"* ]]; then
     notify-send -a "Output" -i "video-display" "Switched to Monitor Output"
-    echo "󰽟" > "$CACHE_FILE"
 elif [[ "$NEXT_SINK" == *"pro-output"* ]]; then
     notify-send -a "Output" -i "audio-headphones" "Switched to IEMs Output"
-    echo "󰋋" > "$CACHE_FILE"
 elif [[ "$NEXT_SINK" == *"analog-stereo"* ]]; then
     notify-send -a "Output" -i "audio-headphones" "Switched to IEMs Output"
-    echo "󰋋" > "$CACHE_FILE"
 elif [[ "$NEXT_SINK" == *"bluez_output"* ]]; then
     notify-send -a "Output" -i "audio-headphones" "Switched to Bluetooth Output"
-    echo "󰋋" > "$CACHE_FILE"
-else
-    echo "Unknown" > "$CACHE_FILE"
 fi

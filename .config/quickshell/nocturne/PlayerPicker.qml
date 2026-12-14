@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Rectangle {
     id: root
@@ -7,10 +8,10 @@ Rectangle {
     property int currentIndex: 0
     property bool hoverReady: false
     readonly property var players: context.players || []
-    readonly property color gold: "#e6c385"
-    readonly property color violet: "#b3a0ce"
-    readonly property color paper: "#e5ddd1"
-    readonly property color ash: "#857c91"
+    readonly property color gold: Nocturne.gold
+    readonly property color violet: Nocturne.lavender
+    readonly property color paper: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property var entries: {
         var ordered = [];
         for (var i = 0; i < players.length; ++i) ordered.push(players[i]);
@@ -42,9 +43,9 @@ Rectangle {
     signal picked(var player)
     signal cancelled()
 
-    color: "#1b1820"
+    color: Nocturne.bg
     radius: 22
-    border.color: "#403448"
+    border.color: Nocturne.goldDim
     focus: true
 
     function resetSelection() {
@@ -137,7 +138,7 @@ Rectangle {
         y: 84
         width: parent.width - 50
         height: 1
-        color: "#352b3e"
+        color: Nocturne.surface3
     }
 
     ListView {
@@ -160,9 +161,9 @@ Rectangle {
             width: list.width
             height: 54
             radius: 10
-            color: row.selected ? "#2b2431" : hover.hovered ? "#241f29" : "transparent"
+            color: row.selected ? Nocturne.surface2 : hover.hovered ? Nocturne.surface1 : "transparent"
             border.width: 1
-            border.color: row.selected ? "#6b573b" : "transparent"
+            border.color: row.selected ? Nocturne.goldDeep : "transparent"
 
             Rectangle {
                 visible: row.selected

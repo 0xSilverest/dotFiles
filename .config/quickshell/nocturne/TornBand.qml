@@ -1,9 +1,10 @@
 import QtQuick
+import "palette"
 
 Canvas {
     id: band
     property int seed: 1
-    property color fill: "#00000000"
+    property color fill: "transparent"
     property real tear: 5.5
     antialiasing: true
     opacity: 0

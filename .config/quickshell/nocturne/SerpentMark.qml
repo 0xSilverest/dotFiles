@@ -1,9 +1,10 @@
 import QtQuick
+import "palette"
 
 Item {
     id: root
-    property color ink: "#a79ab8"
-    property color eyes: "#e6c385"
+    property color ink: Nocturne.lavender
+    property color eyes: Nocturne.gold
     property bool awake: false
     property bool breathe: true
     implicitWidth: 42

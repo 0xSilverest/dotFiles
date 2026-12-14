@@ -1,5 +1,6 @@
 import QtQuick
 import "Agenda.js" as Agenda
+import "palette"
 
 Rectangle {
     id: chip
@@ -10,15 +11,15 @@ Rectangle {
     readonly property real now: agenda ? agenda.now : Date.now()
     readonly property var meeting: snapshot ? Agenda.todayNext(snapshot.meetings, now) : null
     readonly property bool soon: meeting !== null && (Agenda.imminent(meeting, now) || Agenda.current(meeting, now))
-    readonly property color gold: "#e6c385"
-    readonly property color rose: "#df929b"
+    readonly property color gold: Nocturne.gold
+    readonly property color rose: Nocturne.rose
     signal activated()
     visible: meeting !== null
     width: row.implicitWidth + 28
     height: 46
     radius: 17
-    color: hover.hovered ? "#29232f" : "#201b23"
-    border.color: soon ? "#7a4d55" : "#403448"
+    color: hover.hovered ? Nocturne.surface2 : Nocturne.bg
+    border.color: soon ? Nocturne.rose : Nocturne.plum
     Behavior on color { ColorAnimation { duration: 160 } }
 
     HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
@@ -48,7 +49,7 @@ Rectangle {
             DeckText {
                 width: Math.min(implicitWidth, 210 * chip.textScale)
                 text: chip.meeting ? chip.meeting.title || "Meeting" : ""
-                color: "#e5ddd1"
+                color: Nocturne.fg
                 font.pixelSize: 12 * chip.textScale
             }
             DeckText {

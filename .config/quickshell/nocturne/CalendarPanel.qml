@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "Agenda.js" as Agenda
+import "palette"
 
 Rectangle {
     id: root
@@ -8,11 +9,11 @@ Rectangle {
     readonly property var agenda: context.agenda
     readonly property var snapshot: agenda ? agenda.snapshot : null
     readonly property real now: agenda ? agenda.now : Date.now()
-    readonly property color gold: "#e6c385"
-    readonly property color rose: "#df929b"
-    readonly property color violet: "#b3a0ce"
-    readonly property color paper: "#e5ddd1"
-    readonly property color ash: "#857c91"
+    readonly property color gold: Nocturne.gold
+    readonly property color rose: Nocturne.rose
+    readonly property color violet: Nocturne.lavender
+    readonly property color paper: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property var monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     property string selected: Agenda.dayKey(Date.now())
     property string month: selected.slice(0, 7)
@@ -29,9 +30,9 @@ Rectangle {
         function onDayMeetingsChanged() { root.syncDay(); }
         function onDayDateChanged() { root.syncDay(); }
     }
-    color: "#1b1820"
+    color: Nocturne.bg
     radius: 22
-    border.color: "#403448"
+    border.color: Nocturne.goldDim
     implicitWidth: 400
     implicitHeight: content.implicitHeight + 36
     focus: true
@@ -116,15 +117,15 @@ Rectangle {
             width: field.width
             height: 30
             radius: 8
-            color: "#24202a"
-            border.color: input.activeFocus ? root.gold : "#403448"
+            color: Nocturne.surface1
+            border.color: input.activeFocus ? root.gold : Nocturne.plum
             TextInput {
                 id: input
                 x: 9
                 width: parent.width - 18
                 anchors.verticalCenter: parent.verticalCenter
                 color: root.paper
-                selectionColor: "#59466b"
+                selectionColor: Nocturne.plum
                 selectedTextColor: root.paper
                 font.family: "Liberation Mono"
                 font.pixelSize: 12
@@ -136,7 +137,7 @@ Rectangle {
                 Text {
                     visible: !input.text && !input.activeFocus
                     text: field.hint
-                    color: "#5d5468"
+                    color: Nocturne.plum
                     font: input.font
                 }
             }
@@ -191,7 +192,7 @@ Rectangle {
                         width: 32
                         height: 28
                         radius: 9
-                        color: parent.isSelected ? "#302837" : dayHover.hovered ? "#29232f" : "transparent"
+                        color: parent.isSelected ? Nocturne.surface3 : dayHover.hovered ? Nocturne.surface2 : "transparent"
                         border.width: parent.isToday ? 1 : 0
                         border.color: root.gold
                     }
@@ -199,7 +200,7 @@ Rectangle {
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: -2
                         text: modelData.day
-                        color: !modelData.inMonth ? "#4d4357" : parent.isSelected || parent.isToday ? root.gold : root.paper
+                        color: !modelData.inMonth ? Nocturne.plum : parent.isSelected || parent.isToday ? root.gold : root.paper
                         font.pixelSize: 12
                     }
                     Rectangle {
@@ -217,7 +218,7 @@ Rectangle {
             }
         }
 
-        Rectangle { width: parent.width; height: 1; color: "#403448" }
+        Rectangle { width: parent.width; height: 1; color: Nocturne.plum }
 
         Column {
             width: parent.width
@@ -299,9 +300,9 @@ Rectangle {
             anchors.leftMargin: -8
             anchors.rightMargin: -8
             radius: 10
-            color: row.live ? "#2e2630" : rowHover.hovered ? "#29232f" : "transparent"
+            color: row.live ? Nocturne.surface2 : rowHover.hovered ? Nocturne.surface2 : "transparent"
             border.width: row.live ? 1 : 0
-            border.color: "#675238"
+            border.color: Nocturne.goldDeep
         }
         HoverHandler { id: rowHover }
         Column {
@@ -327,7 +328,7 @@ Rectangle {
                 width: parent.width
                 text: row.meeting.notes
                 visible: text !== ""
-                color: "#cfc4d8"
+                color: Nocturne.fg
                 font.pixelSize: 10
                 wrapMode: Text.Wrap
                 maximumLineCount: 3

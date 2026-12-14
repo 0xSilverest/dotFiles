@@ -1,8 +1,9 @@
 import QtQuick
+import "palette"
 
 Rectangle {
     id: root
-    color: "#111015"
+    color: Nocturne.abyss
     property date now: new Date()
     readonly property real unit: Math.min(width / 850, height / 1300)
     Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
@@ -10,9 +11,9 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0; color: "#111015" }
-            GradientStop { position: 0.5; color: "#241b2c" }
-            GradientStop { position: 1; color: "#111015" }
+            GradientStop { position: 0; color: Nocturne.abyss }
+            GradientStop { position: 0.5; color: Nocturne.surface1 }
+            GradientStop { position: 1; color: Nocturne.abyss }
         }
     }
     Item {
@@ -20,10 +21,10 @@ Rectangle {
         height: 1300
         anchors.centerIn: parent
         scale: root.unit
-        Text { x: 70; y: 62; text: "NOCTURNE  /  THE STILL HOURS"; color: "#b39769"; font.family: "Liberation Mono"; font.pixelSize: 12; font.letterSpacing: 2 }
-        Text { x: 65; y: 104; text: Qt.formatDateTime(root.now, "hh:mm"); color: "#e5ddd1"; font.family: "Noto Serif"; font.pixelSize: 92; renderType: Text.CurveRendering }
-        Text { x: 71; y: 222; text: Qt.formatDateTime(root.now, "dddd · dd MMMM").toUpperCase(); color: "#a798ae"; font.family: "Liberation Mono"; font.pixelSize: 13; font.letterSpacing: 1.5 }
-        Rectangle { x: 70; y: 266; width: 710; height: 1; color: "#4b3b46" }
+        Text { x: 70; y: 62; text: "NOCTURNE  /  THE STILL HOURS"; color: Nocturne.goldDim; font.family: "Liberation Mono"; font.pixelSize: 12; font.letterSpacing: 2 }
+        Text { x: 65; y: 104; text: Qt.formatDateTime(root.now, "hh:mm"); color: Nocturne.fg; font.family: "Noto Serif"; font.pixelSize: 92; renderType: Text.CurveRendering }
+        Text { x: 71; y: 222; text: Qt.formatDateTime(root.now, "dddd · dd MMMM").toUpperCase(); color: Nocturne.lavender; font.family: "Liberation Mono"; font.pixelSize: 13; font.letterSpacing: 1.5 }
+        Rectangle { x: 70; y: 266; width: 710; height: 1; color: Nocturne.plum }
         Image {
             x: 110
             y: 303
@@ -42,7 +43,7 @@ Rectangle {
                     required property int index
                     required property string modelData
                     text: modelData
-                    color: "#b39769"
+                    color: Nocturne.goldDim
                     font.family: "Noto Serif CJK JP"
                     font.pixelSize: 43
                     renderType: Text.CurveRendering
@@ -58,8 +59,8 @@ Rectangle {
                 }
             }
         }
-        Rectangle { x: 70; y: 1120; width: 710; height: 1; color: "#4b3b46" }
-        Text { x: 70; y: 1148; text: "TWI\ue03f\ue030T \ue04fRPENT"; color: "#e5ddd1"; font.family: makcasa.name; font.pixelSize: 43; renderType: Text.CurveRendering }
-        Text { x: 72; y: 1218; text: "THE WORLD CAN WAIT.  /  UNLOCK ON YOUR MAIN DISPLAY"; color: "#a798ae"; font.family: "Liberation Mono"; font.pixelSize: 11; font.letterSpacing: 1 }
+        Rectangle { x: 70; y: 1120; width: 710; height: 1; color: Nocturne.plum }
+        Text { x: 70; y: 1148; text: "TWI\ue03f\ue030T \ue04fRPENT"; color: Nocturne.fg; font.family: makcasa.name; font.pixelSize: 43; renderType: Text.CurveRendering }
+        Text { x: 72; y: 1218; text: "THE WORLD CAN WAIT.  /  UNLOCK ON YOUR MAIN DISPLAY"; color: Nocturne.lavender; font.family: "Liberation Mono"; font.pixelSize: 11; font.letterSpacing: 1 }
     }
 }

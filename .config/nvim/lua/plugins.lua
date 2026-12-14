@@ -112,7 +112,7 @@ return {
             require'lualine'.setup {
                 options = {
                     icons_enabled = true,
-                    theme = require('twilightserpent.lualine'),
+                    theme = require('nocturne.lualine'),
                     section_separators = { left = '', right = '' },
                     component_separators = { left = '', right = '' },
                     disabled_filetypes = {}

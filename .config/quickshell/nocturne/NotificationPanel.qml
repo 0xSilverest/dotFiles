@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "Scroll.js" as Scroll
+import "palette"
 
 Rectangle {
     id: root
@@ -8,8 +9,8 @@ Rectangle {
     implicitWidth: 370
     implicitHeight: 510
     radius: 22
-    color: "#1b1820"
-    border.color: "#403448"
+    color: Nocturne.bg
+    border.color: Nocturne.goldDim
     focus: true
 
     function scrollKey(event) {
@@ -38,18 +39,18 @@ Rectangle {
             Column {
                 width: parent.width
                 spacing: 4
-                DeckText { text: "NOCTURNE  /  CORRESPONDENCE"; color: "#b39769"; font.pixelSize: 9; font.letterSpacing: 1 }
-                Text { text: "Night Letters"; color: "#e5ddd1"; font.family: "Noto Serif"; font.pixelSize: 25 }
+                DeckText { text: "NOCTURNE  /  CORRESPONDENCE"; color: Nocturne.goldDim; font.pixelSize: 9; font.letterSpacing: 1 }
+                Text { text: "Night Letters"; color: Nocturne.fg; font.family: "Noto Serif"; font.pixelSize: 25 }
             }
         }
-        Rectangle { width: parent.width; height: 1; color: "#49384e" }
+        Rectangle { width: parent.width; height: 1; color: Nocturne.plum }
         Row {
             spacing: 8
             width: parent.width
             DeckButton { text: root.center.quiet ? "☾  Quiet hours on" : "☾  Quiet hours"; chosen: root.center.quiet; Accessible.name: "Toggle Do Not Disturb"; onClicked: root.center.quiet = !root.center.quiet }
             DeckButton { text: "Clear letters"; enabled: root.center.entries.length > 0; onClicked: root.center.clear() }
         }
-        DeckText { text: root.center.quiet ? "Rest easy. Urgent letters still arrive." : root.center.entries.length + " letters kept during this session"; color: "#95869e"; font.pixelSize: 10 }
+        DeckText { text: root.center.quiet ? "Rest easy. Urgent letters still arrive." : root.center.entries.length + " letters kept during this session"; color: Nocturne.muted; font.pixelSize: 10 }
     }
     ListView {
         id: history
@@ -73,7 +74,7 @@ Rectangle {
         anchors.centerIn: history
         spacing: 16
         SerpentMark { anchors.horizontalCenter: parent.horizontalCenter; width: 74; height: 74; opacity: 0.65 }
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "The night is quiet."; font.family: "Noto Serif"; font.pixelSize: 22; color: "#b3a0ce" }
-        DeckText { anchors.horizontalCenter: parent.horizontalCenter; text: "New letters will find their way here."; font.pixelSize: 10; color: "#857c91" }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "The night is quiet."; font.family: "Noto Serif"; font.pixelSize: 22; color: Nocturne.lavender }
+        DeckText { anchors.horizontalCenter: parent.horizontalCenter; text: "New letters will find their way here."; font.pixelSize: 10; color: Nocturne.muted }
     }
 }

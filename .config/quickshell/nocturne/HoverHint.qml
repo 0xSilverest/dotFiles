@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 ToolTip {
     id: hint
@@ -9,14 +10,14 @@ ToolTip {
     contentItem: Text {
         text: hint.text
         textFormat: Text.PlainText
-        color: "#e5ddd1"
+        color: Nocturne.fg
         font.family: "Liberation Mono"
         font.pixelSize: 10
     }
     background: Rectangle {
-        color: "#241e2b"
+        color: Nocturne.surface1
         radius: 8
-        border.color: "#504158"
+        border.color: Nocturne.plum
     }
     enter: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 100 } }
     exit: Transition { NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 70 } }

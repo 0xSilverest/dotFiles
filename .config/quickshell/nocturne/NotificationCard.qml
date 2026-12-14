@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import "Notifications.js" as Policy
+import "palette"
 
 Item {
     id: card
@@ -9,7 +10,7 @@ Item {
     required property var center
     property bool archived: false
     readonly property bool urgent: entry.urgency === 2
-    readonly property color accent: urgent ? "#df929b" : "#e6c385"
+    readonly property color accent: urgent ? Nocturne.rose : Nocturne.gold
     readonly property string subject: entry.summary || ""
     readonly property string kind: Policy.discKind(entry)
     readonly property bool round: kind === "image" || kind === "initials" || kind === "serpent"
@@ -40,16 +41,16 @@ Item {
         anchors.fill: parent
         gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#0026212b" }
-            GradientStop { position: 0.12; color: "#f226212b" }
-            GradientStop { position: 0.88; color: "#f226212b" }
-            GradientStop { position: 1; color: "#0026212b" }
+            GradientStop { position: 0; color: Qt.alpha(Nocturne.surface1, 0) }
+            GradientStop { position: 0.12; color: Qt.alpha(Nocturne.surface1, 0.95) }
+            GradientStop { position: 0.88; color: Qt.alpha(Nocturne.surface1, 0.95) }
+            GradientStop { position: 1; color: Qt.alpha(Nocturne.surface1, 0) }
         }
     }
     TornBand {
         anchors.fill: parent
         seed: card.entry.id
-        fill: "#10ffffff"
+        fill: Qt.alpha(Nocturne.fg, 0.06)
         opacity: hover.hovered ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 160 } }
     }
@@ -113,14 +114,14 @@ Item {
                 clip: true
                 visible: card.kind === "initials"
                 gradient: Gradient {
-                    GradientStop { position: 0; color: "#d9b6a6" }
-                    GradientStop { position: 0.62; color: "#9a7488" }
-                    GradientStop { position: 1; color: "#6f5478" }
+                    GradientStop { position: 0; color: Nocturne.rose }
+                    GradientStop { position: 0.62; color: Nocturne.muted }
+                    GradientStop { position: 1; color: Nocturne.plum }
                 }
                 Text {
                     anchors.centerIn: parent
                     text: Policy.discText(card.entry)
-                    color: "#191420"
+                    color: Nocturne.bg
                     font.family: "Noto Serif"
                     font.pixelSize: 11
                 }
@@ -129,22 +130,22 @@ Item {
                 anchors.fill: parent
                 radius: 17
                 visible: card.kind === "serpent"
-                color: "#271f30"
+                color: Nocturne.surface1
                 border.width: 1
-                border.color: "#4d3c58"
-                SerpentMark { anchors.centerIn: parent; width: 19; height: 19; breathe: false; ink: "#b39769" }
+                border.color: Nocturne.plum
+                SerpentMark { anchors.centerIn: parent; width: 19; height: 19; breathe: false; ink: Nocturne.goldDim }
             }
             Rectangle {
                 anchors.fill: parent
                 radius: 9
                 visible: card.kind === "app"
-                color: "#2b2333"
+                color: Nocturne.surface2
                 border.width: 1
-                border.color: "#443549"
+                border.color: Nocturne.plum
                 Text {
                     anchors.centerIn: parent
                     text: Policy.initials(card.entry.app)
-                    color: "#b39769"
+                    color: Nocturne.goldDim
                     font.family: "Liberation Mono"
                     font.pixelSize: 11
                 }
@@ -163,7 +164,7 @@ Item {
                 radius: card.kind === "image" && !card.imageIsIcon ? 17 : 9
                 clip: true
                 visible: card.kind === "image" || card.kind === "art"
-                color: "#2b2333"
+                color: Nocturne.surface2
                 Image {
                     anchors.fill: parent
                     visible: !card.imageIsIcon
@@ -192,9 +193,9 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.rightMargin: -3
                 anchors.bottomMargin: -3
-                color: "#2b2333"
+                color: Nocturne.surface2
                 border.width: 2
-                border.color: "#1e1924"
+                border.color: Nocturne.bg
                 Image {
                     anchors.centerIn: parent
                     width: 9
@@ -217,7 +218,7 @@ Item {
                     anchors.right: timeText.left
                     anchors.rightMargin: 8
                     text: card.entry.app.toUpperCase() + (card.urgent ? "  ·  URGENT" : "")
-                    color: card.urgent ? "#df929b" : "#b39769"
+                    color: card.urgent ? Nocturne.rose : Nocturne.goldDim
                     font.pixelSize: 8
                     font.letterSpacing: 1.1
                 }
@@ -225,7 +226,7 @@ Item {
                     id: timeText
                     anchors.right: parent.right
                     text: card.entry.time
-                    color: "#7d7187"
+                    color: Nocturne.muted
                     font.pixelSize: 8
                 }
             }
@@ -233,7 +234,7 @@ Item {
                 width: parent.width
                 text: card.displayed
                 textFormat: Text.PlainText
-                color: "#eae2d6"
+                color: Nocturne.fg
                 font.family: "Noto Serif"
                 font.pixelSize: 14
                 elide: Text.ElideRight
@@ -244,7 +245,7 @@ Item {
                 visible: text.length > 0
                 text: card.entry.body
                 textFormat: Text.PlainText
-                color: "#b3a6bd"
+                color: Nocturne.lavender
                 font.family: "Liberation Mono"
                 font.pixelSize: 9
                 lineHeight: 1.35
@@ -266,7 +267,7 @@ Item {
                         DeckText {
                             id: label
                             text: modelData.text || "Open"
-                            color: "#b39769"
+                            color: Nocturne.goldDim
                             font.pixelSize: 9
                         }
                         MouseArea {

@@ -35,7 +35,7 @@ terminal_utils=(
     kitty fish bat eza ncdu ripgrep
     ripgrep-bash-completion ripgrep-fish-completion
     bottom fzf fd neovim
-    jq nnn
+    jq nnn zoxide cnf
 )
 
 system_utils=(

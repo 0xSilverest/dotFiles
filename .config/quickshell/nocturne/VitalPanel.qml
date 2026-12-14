@@ -1,19 +1,20 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Rectangle {
     id: root
     required property var context
     property bool breathing: true
-    readonly property color gold: "#e6c385"
-    readonly property color violet: "#b3a0ce"
-    readonly property color paper: "#e5ddd1"
-    readonly property color ash: "#857c91"
+    readonly property color gold: Nocturne.gold
+    readonly property color violet: Nocturne.lavender
+    readonly property color paper: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property var sigils: ["λ", "β", "γ", "δ", "ε"]
     readonly property var names: ["WANDER", "MAKE", "LISTEN", "DISCOVER", "RETURN"]
-    color: "#1b1820"
+    color: Nocturne.bg
     radius: 22
-    border.color: "#403448"
+    border.color: Nocturne.goldDim
     implicitWidth: 440
     implicitHeight: 393
     component Label: Text {
@@ -47,9 +48,9 @@ Rectangle {
         }
         background: Rectangle {
             radius: 12
-            color: control.down ? "#39303d" : control.hovered ? "#29232f" : "transparent"
+            color: control.down ? Nocturne.surface3 : control.hovered ? Nocturne.surface2 : "transparent"
             border.width: 1
-            border.color: control.lit ? "#675238" : "transparent"
+            border.color: control.lit ? Nocturne.borderActive : "transparent"
             Behavior on color { ColorAnimation { duration: 160 } }
         }
     }
@@ -86,9 +87,9 @@ Rectangle {
     }
 
     component Card: Rectangle {
-        color: "#1b1820"
+        color: Nocturne.bg
         radius: 22
-        border.color: "#342d3c"
+        border.color: Nocturne.borderInactive
         border.width: 1
     }
 
@@ -109,8 +110,8 @@ Rectangle {
         }
         background: Rectangle {
             radius: 10
-            color: control.hovered ? "#302837" : "#24202a"
-            border.color: control.chosen ? "#6b573b" : "#3a3142"
+            color: control.hovered ? Nocturne.surface3 : Nocturne.surface1
+            border.color: control.chosen ? Nocturne.borderActive : Nocturne.borderInactive
         }
     }
 
@@ -125,7 +126,7 @@ Rectangle {
     }
     Label { x: 27; y: 132; text: "PROCESSOR"; font.pixelSize: 8 }
     Trace { x: 25; y: 157; width: parent.width - 50; height: 64; values: root.context.cpuHistory }
-    Rectangle { x: 25; y: 233; width: parent.width - 50; height: 1; color: "#352b3e" }
+    Rectangle { x: 25; y: 233; width: parent.width - 50; height: 1; color: Nocturne.surface3 }
     Row {
         x: 25
         y: 251

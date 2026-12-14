@@ -1,0 +1,74 @@
+[base]
+abyss = "#111015"
+bg = "#1b1820"
+surface1 = "#241e2b"
+surface2 = "#2b2333"
+surface3 = "#352b3e"
+plum = "#403448"
+
+[text]
+fg = "#e5ddd1"
+muted = "#8a8197"
+
+[accent]
+gold = "#e6c385"
+goldDim = "#b39769"
+goldDeep = "#806843"
+lavender = "#b3a0ce"
+rose = "#df929b"
+sage = "#9fb89a"
+dustyBlue = "#8ea9cc"
+softTeal = "#8dbdb4"
+
+[wordmark]
+wordmarkRose = "#d79ab8"
+wordmarkViolet = "#9c8ce6"
+
+[syntax]
+keyword = "lavender"
+type = "gold"
+number = "rose"
+constant = "rose"
+string = "sage"
+function = "dustyBlue"
+operator = "softTeal"
+tag = "softTeal"
+comment = "muted"
+
+[status]
+error = "#ef7a84"
+warning = "#e8a861"
+success = "sage"
+info = "dustyBlue"
+
+[ui]
+borderActive = "gold"
+borderInactive = "surface3"
+selection = "plum"
+selectionFocused = "#4b3d56"
+hover = "surface2"
+active = "surface3"
+
+[diff]
+diffAdd = "#1f2a24"
+diffChange = "#2b2619"
+diffDelete = "#2e1c24"
+diffText = "#3a3320"
+
+[ansi]
+ansi0 = "surface1"
+ansi1 = "error"
+ansi2 = "sage"
+ansi3 = "gold"
+ansi4 = "dustyBlue"
+ansi5 = "lavender"
+ansi6 = "softTeal"
+ansi7 = "fg"
+ansi8 = "muted"
+ansi9 = "error"
+ansi10 = "sage"
+ansi11 = "gold"
+ansi12 = "dustyBlue"
+ansi13 = "lavender"
+ansi14 = "softTeal"
+ansi15 = "fg"

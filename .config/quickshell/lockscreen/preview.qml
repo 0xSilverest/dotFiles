@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import "palette"
 
 ShellRoot {
     AuthContext {
@@ -11,7 +12,7 @@ ShellRoot {
         title: "Twilight Serpent lock preview"
         implicitWidth: 1280
         implicitHeight: 720
-        color: "#181616"
+        color: Nocturne.abyss
 
         Loader {
             anchors.fill: parent

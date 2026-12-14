@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
+import "palette"
 
 ShellRoot {
     id: root
@@ -30,7 +31,7 @@ ShellRoot {
 
         WlSessionLockSurface {
             id: surface
-            color: "#111015"
+            color: Nocturne.abyss
             Loader {
                 anchors.fill: parent
                 active: surface.screen !== null && root.unlockScreen !== null

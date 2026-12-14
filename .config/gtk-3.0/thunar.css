@@ -1,4 +1,4 @@
-@import url("colors-twilightSerpent.css");
+@import url("colors.css");
 
 /* Thunar Complete Theme */
 /* Place this in ~/.config/gtk-3.0/gtk.css */
@@ -39,7 +39,7 @@
 .thunar iconview:selected,
 .thunar .sidebar .view:selected {
     background-color: @selection;
-    color: #E5E5E5;
+    color: @foreground;
     font-weight: bold;
     border: 1px solid @accent1;
 }
@@ -195,7 +195,7 @@
 
 /* Ensure icons are visible when selected */
 .thunar .view:selected image {
-    color: #FFFFFF;
+    color: @foreground;
 }
 
 /* Dropdown and Context Menus */
@@ -211,7 +211,7 @@
 .thunar menuitem,
 .thunar .menu-item {
     padding: 6px 8px;
-    color: #E5E5E5;  /* Light text color */
+    color: @foreground;  /* Light text color */
     transition: background-color 0.2s ease;
 }
 
@@ -222,33 +222,33 @@
 
 /* Submenu arrows */
 .thunar menuitem arrow {
-    color: #E5E5E5;
+    color: @foreground;
     -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
     margin-left: 10px;
 }
 
 /* Menu separators */
 .thunar menuitem separator {
-    background-color: #3D3D3D;
+    background-color: @border;
     margin: 4px 0;
 }
 
 /* Disabled menu items */
 .thunar menuitem:disabled,
 .thunar .menu-item:disabled {
-    color: #6B7D8C;  /* Muted color for disabled items */
+    color: @muted;  /* Muted color for disabled items */
 }
 
 /* Checkmarks and radio indicators */
 .thunar menuitem check,
 .thunar menuitem radio {
-    color: #82AAFF;  /* Use an accent color for indicators */
+    color: @accent1;  /* Use an accent color for indicators */
     margin-right: 6px;
 }
 
 /* Menu section headers */
 .thunar menuitem.header {
-    color: #82AAFF;  /* Accent color for headers */
+    color: @accent1;  /* Accent color for headers */
     font-weight: bold;
     padding-top: 8px;
     padding-bottom: 4px;
@@ -265,11 +265,11 @@
 }
 
 .thunar menu scrollbar slider {
-    background-color: #4A4A4A;
+    background-color: @border;
     border-radius: 6px;
 }
 
 .thunar menu scrollbar slider:hover {
-    background-color: #5A5A5A;
+    background-color: @border;
 }
 

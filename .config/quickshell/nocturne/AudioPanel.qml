@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "Scroll.js" as Scroll
+import "palette"
 
 Rectangle {
     id: root
@@ -12,9 +13,9 @@ Rectangle {
     readonly property int volume: microphone ? context.micVolume : context.volume
     implicitWidth: 370
     implicitHeight: 172 + Math.min(4, devices.length) * 45
-    color: "#1b1820"
+    color: Nocturne.bg
     radius: 22
-    border.color: "#403448"
+    border.color: Nocturne.goldDim
     focus: true
 
     function scrollKey(event) {
@@ -33,13 +34,13 @@ Rectangle {
     Keys.onPressed: function(event) { root.scrollKey(event); }
     Component.onCompleted: forceActiveFocus()
 
-    DeckText { x: 22; y: 22; text: root.microphone ? "MICROPHONE" : "SOUND OUTPUT"; color: "#e6c385"; font.letterSpacing: 1.5 }
+    DeckText { x: 22; y: 22; text: root.microphone ? "MICROPHONE" : "SOUND OUTPUT"; color: Nocturne.gold; font.letterSpacing: 1.5 }
     DeckButton {
         x: 22
         y: 57
         width: 42
         text: root.microphone ? root.muted ? "\uf131" : "\uf130" : root.muted ? "\ueee8" : "\uf028"
-        contentItem: Text { text: parent.text; color: root.muted ? "#e6c385" : "#b3a0ce"; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 16; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+        contentItem: Text { text: parent.text; color: root.muted ? Nocturne.gold : Nocturne.lavender; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 16; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
         chosen: root.muted
         Accessible.name: root.muted ? "Unmute" : "Mute"
         onClicked: root.microphone ? root.context.toggleMic() : root.context.toggleMute()
@@ -61,8 +62,8 @@ Rectangle {
             width: level.availableWidth
             height: 3
             radius: 2
-            color: "#3a3043"
-            Rectangle { width: level.visualPosition * parent.width; height: 3; radius: 2; color: "#e6c385" }
+            color: Nocturne.surface3
+            Rectangle { width: level.visualPosition * parent.width; height: 3; radius: 2; color: Nocturne.gold }
         }
         handle: Rectangle {
             x: level.leftPadding + level.visualPosition * (level.availableWidth - width)
@@ -70,10 +71,10 @@ Rectangle {
             width: 9
             height: 9
             radius: 5
-            color: "#e6c385"
+            color: Nocturne.gold
         }
     }
-    DeckText { x: parent.width - 57; y: 68; width: 40; text: root.volume + "%"; color: "#e6c385" }
+    DeckText { x: parent.width - 57; y: 68; width: 40; text: root.volume + "%"; color: Nocturne.gold }
     DeckText { x: 22; y: 110; text: root.muted ? "MUTED · CHOOSE A DEVICE" : "CHOOSE A DEVICE"; font.pixelSize: 9; font.letterSpacing: 1 }
     ListView {
         id: deviceList

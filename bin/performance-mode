@@ -1,15 +1,23 @@
 #!/bin/bash
+set -euo pipefail
+
+if command -v powerprofilesctl >/dev/null && powerprofilesctl get >/dev/null 2>&1; then
+    if [ "$(powerprofilesctl get)" = "performance" ]; then
+        powerprofilesctl set balanced
+        echo "Balanced mode enabled!"
+    else
+        powerprofilesctl set performance
+        echo "Performance mode enabled!"
+    fi
+    exit 0
+fi
 
 CURRENT_CPU=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor)
 
-if [ $CURRENT_CPU == "performance" ]; then
-    echo "Switching to power saving mode..."
+if [ "$CURRENT_CPU" = "performance" ]; then
     sudo cpupower frequency-set -g powersave
-    nvidia-settings -a "[gpu:0]/GPUPowerMizerMode=0"
     echo "Power saving mode enabled!"
 else
-    echo "Switching to performance mode..."
     sudo cpupower frequency-set -g performance
-    nvidia-settings -a "[gpu:0]/GPUPowerMizerMode=1"
     echo "Performance mode enabled!"
 fi

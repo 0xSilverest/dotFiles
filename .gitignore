@@ -3,3 +3,6 @@
 .config/easyeffects/db/*.lock
 .config/easyeffects/db/*.rmlock
 bin/server-executable-1.0-SNAPSHOT.jar
+docs/
+.superpowers/
+__pycache__/

@@ -1,4 +1,5 @@
 import QtQuick
+import "palette"
 
 Item {
     required property var view
@@ -13,8 +14,8 @@ Item {
         height: 12
         visible: !parent.view.atYBeginning
         gradient: Gradient {
-            GradientStop { position: 0; color: "#1b1820" }
-            GradientStop { position: 1; color: "#001b1820" }
+            GradientStop { position: 0; color: Nocturne.bg }
+            GradientStop { position: 1; color: Qt.alpha(Nocturne.bg, 0) }
         }
     }
     Rectangle {
@@ -23,8 +24,8 @@ Item {
         height: 12
         visible: !parent.view.atYEnd
         gradient: Gradient {
-            GradientStop { position: 0; color: "#001b1820" }
-            GradientStop { position: 1; color: "#1b1820" }
+            GradientStop { position: 0; color: Qt.alpha(Nocturne.bg, 0) }
+            GradientStop { position: 1; color: Nocturne.bg }
         }
     }
 }

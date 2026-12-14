@@ -6,6 +6,7 @@ hl.monitor({
 })
 
 require("hosts.local")
+local colors = require("colors")
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORM", "wayland")
@@ -24,8 +25,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("easyeffects --gapplication-service")
     hl.exec_cmd("mpd")
     hl.exec_cmd("clipse -listen")
-    hl.exec_cmd("thunderbird")
-    hl.exec_cmd("gtk-launch teams-for-linux")
+    if tonumber(os.date("%u")) < 6 then
+        hl.exec_cmd("thunderbird")
+        hl.exec_cmd("gtk-launch teams-for-linux")
+    end
 end)
 
 -- hl.exec_cmd('mpvpaper -o "loop-file=inf --hwdec=nvdec --gpu-context=wayland --no-audio" HDMI-A-2 /home/silverest/Pictures/alice_thymefield.mp4')
@@ -62,8 +65,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border = "rgb(3D3659)",
-            inactive_border = "rgb(292D3E)",
+            active_border = colors.borderActive,
+            inactive_border = colors.borderInactive,
         },
 
         layout = "master",
@@ -89,7 +92,7 @@ hl.config({
             enabled = true,
             range = 4,
             render_power = 3,
-            color = "rgba(1a1a1aee)",
+            color = colors.shadow,
         },
     },
 })

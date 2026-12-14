@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
+import "palette"
 
 Item {
     id: root
@@ -20,10 +21,10 @@ Item {
     readonly property real textScale: context.preview === false ? 1 / context.barScale : 1
     property string selectedDrawer: ""
     signal panelRequested(string name, var trigger)
-    readonly property color gold: "#e6c385"
-    readonly property color violet: "#b3a0ce"
-    readonly property color paper: "#e5ddd1"
-    readonly property color ash: "#857c91"
+    readonly property color gold: Nocturne.gold
+    readonly property color violet: Nocturne.lavender
+    readonly property color paper: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property var sigils: ["λ", "β", "γ", "δ", "ε"]
     readonly property var names: ["WANDER", "MAKE", "LISTEN", "DISCOVER", "RETURN"]
 
@@ -89,9 +90,9 @@ Item {
         }
         background: Rectangle {
             radius: control.boxRadius
-            color: control.down ? "#39303d" : control.hovered ? "#29232f" : "transparent"
+            color: control.down ? Nocturne.surface3 : control.hovered ? Nocturne.surface2 : "transparent"
             border.width: 1
-            border.color: control.lit ? "#675238" : "transparent"
+            border.color: control.lit ? Nocturne.borderActive : "transparent"
             Behavior on color { ColorAnimation { duration: 160 } }
         }
     }
@@ -128,9 +129,9 @@ Item {
     }
 
     component Card: Rectangle {
-        color: "#1b1820"
+        color: Nocturne.bg
         radius: 22
-        border.color: "#342d3c"
+        border.color: Nocturne.borderInactive
         border.width: 1
     }
 
@@ -151,8 +152,8 @@ Item {
         }
         background: Rectangle {
             radius: 10
-            color: control.hovered ? "#302837" : "#24202a"
-            border.color: control.chosen ? "#6b573b" : "#3a3142"
+            color: control.hovered ? Nocturne.surface3 : Nocturne.surface1
+            border.color: control.chosen ? Nocturne.borderActive : Nocturne.borderInactive
         }
     }
 
@@ -165,19 +166,19 @@ Item {
             var c = getContext("2d");
             c.reset();
             var haze = c.createRadialGradient(width * 0.24, height * 0.65, 0, width * 0.24, height * 0.65, width * 0.68);
-            haze.addColorStop(0, "#292030");
-            haze.addColorStop(0.7, "#15121a");
-            haze.addColorStop(1, "#100f13");
+            haze.addColorStop(0, Nocturne.surface2);
+            haze.addColorStop(0.7, Nocturne.abyss);
+            haze.addColorStop(1, Nocturne.abyss);
             c.fillStyle = haze;
             c.fillRect(0, 0, width, height);
-            c.strokeStyle = "#24202b";
+            c.strokeStyle = Nocturne.surface1;
             c.lineWidth = 1;
             for (var y = 28; y < height; y += 36) {
                 for (var x = 28; x < width; x += 36) {
                     c.beginPath(); c.moveTo(x - 2, y); c.lineTo(x + 2, y); c.stroke();
                 }
             }
-            c.strokeStyle = "#302638";
+            c.strokeStyle = Nocturne.surface2;
             c.beginPath();
             c.moveTo(width * 0.28, height);
             c.bezierCurveTo(width * 0.88, height * 0.50, width * 0.10, height * 0.25, width * 0.70, 0);
@@ -213,8 +214,8 @@ Item {
             height: 50
             anchors.verticalCenter: parent.verticalCenter
             radius: 18
-            color: "#201b25"
-            border.color: root.selectedDrawer === "sanctum" ? "#6a5540" : "#44354f"
+            color: Nocturne.bg
+            border.color: root.selectedDrawer === "sanctum" ? Nocturne.borderActive : Nocturne.borderInactive
 
             SerpentMark {
                 visible: false
@@ -253,9 +254,9 @@ Item {
                     gradient: Gradient {
                         GradientStop { position: 0.0; color: root.gold }
                         GradientStop { position: 0.15; color: root.gold }
-                        GradientStop { position: 0.45; color: "#d79ab8" }
-                        GradientStop { position: 0.70; color: "#9C8CE6" }
-                        GradientStop { position: 1.0; color: "#9C8CE6" }
+                        GradientStop { position: 0.45; color: Nocturne.wordmarkRose }
+                        GradientStop { position: 0.70; color: Nocturne.wordmarkViolet }
+                        GradientStop { position: 1.0; color: Nocturne.wordmarkViolet }
                     }
                 }
             }
@@ -268,7 +269,7 @@ Item {
                 visible: !root.showcase
                 readonly property bool active: root.selectedDrawer === "letters"
                 readonly property int count: root.context.notifications.unread
-                readonly property color ink: active || letterHover.containsMouse ? root.gold : count > 0 ? "#9480aa" : "#584a62"
+                readonly property color ink: active || letterHover.containsMouse ? root.gold : count > 0 ? Nocturne.muted : Nocturne.plum
                 Canvas {
                     id: tail
                     x: 2
@@ -299,7 +300,7 @@ Item {
                 }
                 Rectangle {
                     x: 18; y: 31; width: 2; height: 1
-                    color: "#857c91"
+                    color: Nocturne.muted
                     visible: root.context.notifications.quiet
                 }
                 MouseArea {
@@ -326,8 +327,8 @@ Item {
             height: 46
             anchors.centerIn: parent
             radius: 21
-            color: "#1b1720"
-            border.color: "#403448"
+            color: Nocturne.bg
+            border.color: Nocturne.borderInactive
 
             Repeater {
                 model: 4
@@ -337,7 +338,7 @@ Item {
                     y: parent.height / 2
                     width: 18
                     height: 1
-                    color: "#4b3b55"
+                    color: Nocturne.plum
                 }
             }
             Rectangle {
@@ -350,8 +351,8 @@ Item {
                 bottomLeftRadius: topLeftRadius
                 topRightRadius: root.context.workspace === 5 ? 14 : 11
                 bottomRightRadius: topRightRadius
-                color: "#302636"
-                border.color: "#b69a69"
+                color: Nocturne.surface3
+                border.color: Nocturne.goldDim
                 Behavior on x { NumberAnimation { duration: 340; easing.type: Easing.OutCubic } }
                 Behavior on topLeftRadius { NumberAnimation { duration: 220; easing.type: Easing.InOutQuad } }
                 Behavior on topRightRadius { NumberAnimation { duration: 220; easing.type: Easing.InOutQuad } }
@@ -382,7 +383,7 @@ Item {
                             width: 3
                             height: 2
                             radius: 1
-                            color: node.active ? root.gold : "#776283"
+                            color: node.active ? root.gold : Nocturne.muted
                             visible: !node.active && root.context.occupied(node.index + 1)
                         }
                         MouseArea {
@@ -407,8 +408,8 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             radius: 17
-            color: "#201b23"
-            border.color: "#403448"
+            color: Nocturne.bg
+            border.color: Nocturne.borderInactive
             Row {
                 x: Math.round((parent.width - implicitWidth) / 2)
                 anchors.verticalCenter: parent.verticalCenter
@@ -425,13 +426,13 @@ Item {
                 }
                 // 1.2px: the rail is drawn at 86%, and a 1px divider at this
                 // position falls between pixel samples and disappears.
-                Rectangle { width: 1.2; height: 18; color: "#413548"; anchors.verticalCenter: parent.verticalCenter }
+                Rectangle { width: 1.2; height: 18; color: Nocturne.plum; anchors.verticalCenter: parent.verticalCenter }
                 Glyph { id: outputControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; text: root.context.muted ? "\ueee8" : root.context.outputGlyph; lit: root.selectedDrawer === "audio" || root.selectedDrawer === "output"; hint: "Output devices"; onClicked: { if (root.showcase) root.selectedDrawer = "audio"; root.panelRequested("output", this); } }
                 Glyph { id: inputControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; text: root.context.micMuted ? "\uf131" : "\uf130"; lit: !root.context.micMuted; hint: "Microphone devices"; onClicked: root.panelRequested("input", this) }
                 Glyph { id: mediaControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: "\uf001"; lit: root.selectedDrawer === "media"; hint: "Media players"; onClicked: root.panelRequested("media", this) }
                 Glyph { id: wifiControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: root.context.connectionType === "ethernet" ? "\uef44" : root.context.connectionType === "disconnected" ? "\uf127" : "\uf1eb"; lit: root.context.connectionType === "ethernet" || root.context.connectionType === "wifi"; hint: root.context.connectionLabel || "Network connections"; onClicked: root.panelRequested("wifi", this) }
                 Glyph { id: trayControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: "\uf141"; hint: "System tray"; onClicked: root.panelRequested("tray", this) }
-                Rectangle { width: 1.2; height: 18; color: "#413548"; anchors.verticalCenter: parent.verticalCenter }
+                Rectangle { width: 1.2; height: 18; color: Nocturne.plum; anchors.verticalCenter: parent.verticalCenter }
                 Column {
                     id: clockControl
                     width: 118
@@ -485,7 +486,7 @@ Item {
             Card {
                 width: (parent.width - 36) * 0.34
                 height: parent.height
-                border.color: root.selectedDrawer === "audio" ? "#65503e" : "#342d3c"
+                border.color: root.selectedDrawer === "audio" ? Nocturne.borderActive : Nocturne.borderInactive
                 Label { x: 25; y: 25; text: "02  /  THE CURRENT"; color: root.gold }
                 ComboBox {
                     id: playerPicker
@@ -518,9 +519,9 @@ Item {
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        color: "#241e2b"
+                        color: Nocturne.surface1
                         radius: 9
-                        border.color: playerPicker.activeFocus ? root.gold : "#403448"
+                        border.color: playerPicker.activeFocus ? root.gold : Nocturne.borderInactive
                     }
                 }
                 Text {
@@ -561,7 +562,7 @@ Item {
                         var c = getContext("2d"); c.reset();
                         for (var i = 0; i < 44; i++) {
                             var h = 3 + 22 * Math.pow(Math.sin(i * 0.31), 2) * Math.pow(Math.cos(i * 0.11), 2);
-                            c.fillStyle = i < root.context.volume / 100 * 44 ? "#a58ebd" : "#352b3e";
+                            c.fillStyle = i < root.context.volume / 100 * 44 ? Nocturne.lavender : Nocturne.surface3;
                             c.fillRect(i * width / 44, (height - h) / 2, 2, h);
                         }
                     }
@@ -588,7 +589,7 @@ Item {
                             width: intensity.availableWidth
                             height: 3
                             radius: 2
-                            color: "#3a3043"
+                            color: Nocturne.surface3
                             Rectangle { width: intensity.visualPosition * parent.width; height: 3; radius: 2; color: root.gold }
                         }
                         handle: Rectangle {
@@ -605,7 +606,7 @@ Item {
             Card {
                 width: (parent.width - 36) * 0.28
                 height: parent.height
-                border.color: root.selectedDrawer === "vitals" ? "#65503e" : "#342d3c"
+                border.color: root.selectedDrawer === "vitals" ? Nocturne.borderActive : Nocturne.borderInactive
                 Label { x: 25; y: 25; text: "03  /  VITAL SIGNS"; color: root.gold }
                 Row {
                     x: 25
@@ -616,7 +617,7 @@ Item {
                 }
                 Label { x: 27; y: 132; text: "PROCESSOR"; font.pixelSize: 8 }
                 Trace { x: 25; y: 157; width: parent.width - 50; height: 64; values: root.context.cpuHistory }
-                Rectangle { x: 25; y: 233; width: parent.width - 50; height: 1; color: "#352b3e" }
+                Rectangle { x: 25; y: 233; width: parent.width - 50; height: 1; color: Nocturne.surface3 }
                 Row {
                     x: 25
                     y: 251
@@ -636,7 +637,7 @@ Item {
         anchors.bottomMargin: 24
         visible: root.showcase
         text: "◌  FIELD NOTES  /  001"
-        color: "#a18b6d"
+        color: Nocturne.goldDim
         font.pixelSize: 9
     }
     Label {

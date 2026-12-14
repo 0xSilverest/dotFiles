@@ -2,7 +2,8 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
-import "." as Nocturne
+import "." as Local
+import "palette"
 
 Rectangle {
     id: root
@@ -106,8 +107,8 @@ Rectangle {
         anchors.fill: parent
         anchors.bottomMargin: 0
         radius: root.radius
-        color: "#1b1820"
-        border.color: "#403448"
+        color: Nocturne.bg
+        border.color: Nocturne.goldDim
     }
     Rectangle {
         id: searchBox
@@ -117,17 +118,17 @@ Rectangle {
         height: 40
         radius: 12
         visible: !root.sessionMode
-        color: "#241e2b"
-        border.color: searchInput.activeFocus ? "#806843" : "#403448"
-        Text { x: 12; width: 24; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter; text: "⌕"; font.pixelSize: 23; color: "#b3a0ce" }
+        color: Nocturne.surface1
+        border.color: searchInput.activeFocus ? Nocturne.goldDeep : Nocturne.plum
+        Text { x: 12; width: 24; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter; text: "⌕"; font.pixelSize: 23; color: Nocturne.lavender }
         TextInput {
             id: searchInput
             x: 48
             width: parent.width - 62
             anchors.verticalCenter: parent.verticalCenter
-            color: "#e5ddd1"
-            selectionColor: "#59466b"
-            selectedTextColor: "#e5ddd1"
+            color: Nocturne.fg
+            selectionColor: Nocturne.plum
+            selectedTextColor: Nocturne.fg
             font.family: "Liberation Mono"
             font.pixelSize: 12
             selectByMouse: true
@@ -175,7 +176,7 @@ Rectangle {
                 x: searchInput.cursorRectangle.x + 1
                 height: parent.height
                 text: root.suggestedCommand ? root.suggestedCommand.slice(searchInput.text.length) : ""
-                color: "#857c91"
+                color: Nocturne.muted
                 opacity: 0.75
                 font: searchInput.font
                 verticalAlignment: Text.AlignVCenter
@@ -183,7 +184,7 @@ Rectangle {
             Text {
                 anchors.fill: parent
                 text: root.searchHint
-                color: "#857c91"
+                color: Nocturne.muted
                 font: searchInput.font
                 visible: !searchInput.text && !searchInput.inputMethodComposing
             }
@@ -194,9 +195,9 @@ Rectangle {
         y: 78
         spacing: 8
         visible: root.modeControlsVisible
-        Nocturne.DeckButton { visible: root.appMode; text: "Apps"; height: 28; chosen: root.context.mode === "apps"; onClicked: root.context.show("apps") }
-        Nocturne.DeckButton { visible: root.appMode; text: "Windows"; height: 28; chosen: root.context.mode === "windows"; onClicked: root.context.show("windows") }
-        Nocturne.DeckButton { visible: root.context.mode === "run"; text: "Terminal"; height: 28; chosen: root.context.terminalRun === true; onClicked: root.context.terminalRun = !root.context.terminalRun }
+        Local.DeckButton { visible: root.appMode; text: "Apps"; height: 28; chosen: root.context.mode === "apps"; onClicked: root.context.show("apps") }
+        Local.DeckButton { visible: root.appMode; text: "Windows"; height: 28; chosen: root.context.mode === "windows"; onClicked: root.context.show("windows") }
+        Local.DeckButton { visible: root.context.mode === "run"; text: "Terminal"; height: 28; chosen: root.context.terminalRun === true; onClicked: root.context.terminalRun = !root.context.terminalRun }
     }
     ListView {
         id: resultsList
@@ -226,8 +227,8 @@ Rectangle {
             width: resultsList.width
             height: 46
             radius: 12
-            color: selected ? "#302636" : pointer.containsMouse ? "#241e2b" : "transparent"
-            border.color: selected ? "#806843" : "transparent"
+            color: selected ? Nocturne.surface3 : pointer.containsMouse ? Nocturne.surface1 : "transparent"
+            border.color: selected ? Nocturne.goldDeep : "transparent"
             Image {
                 id: icon
                 x: 12
@@ -239,13 +240,13 @@ Rectangle {
                 sourceSize.height: 32
                 fillMode: Image.PreserveAspectFit
             }
-            Text { anchors.centerIn: icon; visible: icon.status !== Image.Ready; text: "◇"; color: "#b3a0ce"; font.pixelSize: 22 }
-            Nocturne.DeckText {
+            Text { anchors.centerIn: icon; visible: icon.status !== Image.Ready; text: "◇"; color: Nocturne.lavender; font.pixelSize: 22 }
+            Local.DeckText {
                 x: 48
                 width: parent.width - (root.context.mode === "apps" ? 98 : 62)
                 anchors.verticalCenter: parent.verticalCenter
                 text: row.modelData.name + (root.context.mode === "windows" && row.modelData.workspace ? "  ·  " + row.modelData.workspace : "")
-                color: row.selected ? "#e5ddd1" : "#b3a0ce"
+                color: row.selected ? Nocturne.fg : Nocturne.lavender
                 font.pixelSize: 12
             }
             MouseArea {
@@ -255,7 +256,7 @@ Rectangle {
                 onPositionChanged: { if (containsMouse) root.selectedIndex = row.index; }
                 onClicked: root.context.launch(row.index)
             }
-            Nocturne.DeckButton {
+            Local.DeckButton {
                 anchors.right: parent.right
                 anchors.rightMargin: 7
                 anchors.verticalCenter: parent.verticalCenter
@@ -269,15 +270,15 @@ Rectangle {
             }
         }
     }
-    Nocturne.ScrollEdges { view: resultsList; rightInset: 0; visible: !root.sessionMode }
-    Nocturne.DeckText { x: 24; y: resultsList.y + 17; visible: !root.sessionMode && !root.context.results.length; text: root.context.modeError || (root.context.mode === "web" ? "Type a URL or search the web." : root.context.mode === "routines" ? "No routines found." : "Nothing found. Try another name."); color: "#857c91" }
-    Rectangle { x: 24; y: resultsList.y + resultsList.height + 12; width: parent.width - 48; height: 1; color: "#352b3e"; visible: !root.sessionMode && root.showSessionButtons }
-    Nocturne.DeckText {
+    Local.ScrollEdges { view: resultsList; rightInset: 0; visible: !root.sessionMode }
+    Local.DeckText { x: 24; y: resultsList.y + 17; visible: !root.sessionMode && !root.context.results.length; text: root.context.modeError || (root.context.mode === "web" ? "Type a URL or search the web." : root.context.mode === "routines" ? "No routines found." : "Nothing found. Try another name."); color: Nocturne.muted }
+    Rectangle { x: 24; y: resultsList.y + resultsList.height + 12; width: parent.width - 48; height: 1; color: Nocturne.surface3; visible: !root.sessionMode && root.showSessionButtons }
+    Local.DeckText {
         x: 24
         y: 24
         visible: root.sessionMode
         text: "SESSION"
-        color: "#e6c385"
+        color: Nocturne.gold
         font.letterSpacing: 1.5
     }
     Row {
@@ -289,7 +290,7 @@ Rectangle {
         visible: root.sessionMode || root.showSessionButtons
         Repeater {
             model: [{key:"lock", icon:"\uf023", name:"Lock"},{key:"logout", icon:"\uf08b", name:"Log out"},{key:"restart", icon:"\uf021", name:"Restart"},{key:"shutdown", icon:"\uf011", name:"Shut down"}]
-            Nocturne.DeckButton {
+            Local.DeckButton {
                 id: sessionButton
                 required property var modelData
                 required property int index
@@ -308,19 +309,19 @@ Rectangle {
                         text: sessionButton.modelData.icon
                         font.family: "Symbols Nerd Font Mono"
                         font.pixelSize: 18
-                        color: sessionButton.hovered || sessionButton.activeFocus || sessionButton.selected ? "#e6c385" : "#b3a0ce"
+                        color: sessionButton.hovered || sessionButton.activeFocus || sessionButton.selected ? Nocturne.gold : Nocturne.lavender
                     }
                 }
                 background: Rectangle {
                     radius: 10
-                    color: sessionButton.down ? "#39303d" : sessionButton.hovered || sessionButton.selected ? "#302837" : "#24202a"
+                    color: sessionButton.down ? Nocturne.surface3 : sessionButton.hovered || sessionButton.selected ? Nocturne.surface3 : Nocturne.surface1
                     border.width: sessionButton.activeFocus ? 2 : 1
-                    border.color: sessionButton.activeFocus ? "#e6c385" : sessionButton.selected ? "#806843" : "#403448"
+                    border.color: sessionButton.activeFocus ? Nocturne.gold : sessionButton.selected ? Nocturne.goldDeep : Nocturne.plum
                     Behavior on color { ColorAnimation { duration: 120 } }
 
                 }
                 Accessible.name: modelData.name
-                Nocturne.HoverHint { visible: !root.sessionMode && sessionButton.hovered; text: sessionButton.modelData.name }
+                Local.HoverHint { visible: !root.sessionMode && sessionButton.hovered; text: sessionButton.modelData.name }
                 onClicked: root.requestSession(modelData.key)
             }
         }
@@ -329,14 +330,14 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: root.radius
-        color: "#65111015"
+        color: Qt.alpha(Nocturne.abyss, 0.4)
         visible: root.pendingAction !== ""
         MouseArea { anchors.fill: parent }
         Row {
             anchors.centerIn: parent
             spacing: 10
-            Nocturne.DeckButton { id: cancelButton; Keys.onLeftPressed: confirmButton.forceActiveFocus(); Keys.onRightPressed: confirmButton.forceActiveFocus(); text: "Cancel"; Keys.onReturnPressed: root.cancelConfirmation(); Keys.onEnterPressed: root.cancelConfirmation(); KeyNavigation.tab: confirmButton; KeyNavigation.backtab: confirmButton; onClicked: root.cancelConfirmation() }
-            Nocturne.DeckButton { id: confirmButton; Keys.onLeftPressed: cancelButton.forceActiveFocus(); Keys.onRightPressed: cancelButton.forceActiveFocus(); Keys.onReturnPressed: root.context.sessionAction(root.pendingAction); Keys.onEnterPressed: root.context.sessionAction(root.pendingAction); KeyNavigation.tab: cancelButton; KeyNavigation.backtab: cancelButton; text: root.pendingAction === "shutdown" ? "Shut down" : root.pendingAction === "restart" ? "Restart" : "Log out"; chosen: true; contentItem: Text { text: confirmButton.text; font.family: "Liberation Mono"; font.pixelSize: 11; color: "#d79a91"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter } onClicked: root.context.sessionAction(root.pendingAction) }
+            Local.DeckButton { id: cancelButton; Keys.onLeftPressed: confirmButton.forceActiveFocus(); Keys.onRightPressed: confirmButton.forceActiveFocus(); text: "Cancel"; Keys.onReturnPressed: root.cancelConfirmation(); Keys.onEnterPressed: root.cancelConfirmation(); KeyNavigation.tab: confirmButton; KeyNavigation.backtab: confirmButton; onClicked: root.cancelConfirmation() }
+            Local.DeckButton { id: confirmButton; Keys.onLeftPressed: cancelButton.forceActiveFocus(); Keys.onRightPressed: cancelButton.forceActiveFocus(); Keys.onReturnPressed: root.context.sessionAction(root.pendingAction); Keys.onEnterPressed: root.context.sessionAction(root.pendingAction); KeyNavigation.tab: cancelButton; KeyNavigation.backtab: cancelButton; text: root.pendingAction === "shutdown" ? "Shut down" : root.pendingAction === "restart" ? "Restart" : "Log out"; chosen: true; contentItem: Text { text: confirmButton.text; font.family: "Liberation Mono"; font.pixelSize: 11; color: Nocturne.rose; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter } onClicked: root.context.sessionAction(root.pendingAction) }
         }
     }
 

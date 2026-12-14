@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Item {
     id: root
@@ -68,7 +69,7 @@ Item {
         }
     }
 
-    Rectangle { anchors.fill: parent; color: "#111015"; visible: !root.desktop }
+    Rectangle { anchors.fill: parent; color: Nocturne.abyss; visible: !root.desktop }
     MouseArea {
         z: root.exhibit ? 2.5 : 0
         anchors.fill: parent
@@ -94,7 +95,7 @@ Item {
         id: scrim
         anchors.fill: parent
         z: 2.4
-        color: "#0b0a0e"
+        color: Nocturne.abyss
         opacity: root.pickingPlayer ? 0.55 : 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
@@ -191,7 +192,7 @@ Item {
         y: 100
         visible: !root.desktop && !root.exhibit && root.openPanel === ""
         text: "NOCTURNE  /  Click a bar control to unfold its panel."
-        color: "#857c91"
+        color: Nocturne.muted
     }
     DeckButton {
         visible: !root.desktop

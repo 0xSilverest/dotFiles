@@ -30,6 +30,14 @@ hl.config({
     },
 })
 
+hl.config({
+    input = {
+        tablet = {
+            output = "DP-2",
+        },
+    },
+})
+
 hl.workspace_rule({ workspace = "1", monitor = "DP-2", default_name = "λ", default = true })
 hl.workspace_rule({ workspace = "2", monitor = "DP-2", default_name = "β" })
 hl.workspace_rule({ workspace = "3", monitor = "DP-2", default_name = "γ" })

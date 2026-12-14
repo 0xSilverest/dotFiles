@@ -1,19 +1,20 @@
 import QtQuick
 import QtQuick.Controls
+import "palette"
 
 Rectangle {
     id: root
     required property var context
     property bool breathing: true
-    readonly property color gold: "#e6c385"
-    readonly property color violet: "#b3a0ce"
-    readonly property color paper: "#e5ddd1"
-    readonly property color ash: "#857c91"
+    readonly property color gold: Nocturne.gold
+    readonly property color violet: Nocturne.lavender
+    readonly property color paper: Nocturne.fg
+    readonly property color ash: Nocturne.muted
     readonly property var sigils: ["λ", "β", "γ", "δ", "ε"]
     readonly property var names: ["WANDER", "MAKE", "LISTEN", "DISCOVER", "RETURN"]
-    color: "#1b1820"
+    color: Nocturne.bg
     radius: 22
-    border.color: "#403448"
+    border.color: Nocturne.plum
     implicitWidth: 440
     implicitHeight: 393
     focus: true
@@ -67,9 +68,9 @@ Rectangle {
         }
         background: Rectangle {
             radius: 12
-            color: control.down ? "#39303d" : control.hovered ? "#29232f" : "transparent"
+            color: control.down ? Nocturne.surface3 : control.hovered ? Nocturne.surface2 : "transparent"
             border.width: 1
-            border.color: control.lit ? "#675238" : "transparent"
+            border.color: control.lit ? Nocturne.goldDeep : "transparent"
             Behavior on color { ColorAnimation { duration: 160 } }
         }
     }
@@ -106,9 +107,9 @@ Rectangle {
     }
 
     component Card: Rectangle {
-        color: "#1b1820"
+        color: Nocturne.bg
         radius: 22
-        border.color: "#342d3c"
+        border.color: Nocturne.surface3
         border.width: 1
     }
 
@@ -129,8 +130,8 @@ Rectangle {
         }
         background: Rectangle {
             radius: 10
-            color: control.hovered ? "#302837" : "#24202a"
-            border.color: control.chosen ? "#6b573b" : "#3a3142"
+            color: control.hovered ? Nocturne.surface3 : Nocturne.surface1
+            border.color: control.chosen ? Nocturne.goldDeep : Nocturne.surface3
         }
     }
 
@@ -165,7 +166,7 @@ Rectangle {
             width: playerPicker.width - 8
             height: 30
             contentItem: Text { text: choice.modelData; color: choice.index === playerPicker.currentIndex ? root.gold : root.violet; font.family: "Liberation Mono"; font.pixelSize: 10; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter }
-            background: Rectangle { radius: 7; color: choice.hovered || choice.highlighted ? "#302636" : "transparent" }
+            background: Rectangle { radius: 7; color: choice.hovered || choice.highlighted ? Nocturne.surface3 : "transparent" }
             highlighted: playerPicker.highlightedIndex === index
         }
         popup: Popup {
@@ -181,7 +182,7 @@ Rectangle {
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
             }
-            background: Rectangle { color: "#241e2b"; radius: 10; border.color: "#504158" }
+            background: Rectangle { color: Nocturne.surface1; radius: 10; border.color: Nocturne.plum }
         }
         contentItem: Text {
             leftPadding: 10
@@ -194,9 +195,9 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            color: "#241e2b"
+            color: Nocturne.surface1
             radius: 9
-            border.color: playerPicker.activeFocus ? root.gold : "#403448"
+            border.color: playerPicker.activeFocus ? root.gold : Nocturne.plum
         }
     }
     Text {
@@ -238,7 +239,7 @@ Rectangle {
             var c = getContext("2d"); c.reset();
             for (var i = 0; i < 44; i++) {
                 var h = 3 + 22 * Math.pow(Math.sin(i * 0.31), 2) * Math.pow(Math.cos(i * 0.11), 2);
-                c.fillStyle = i < root.context.volume / 100 * 44 ? "#a58ebd" : "#352b3e";
+                c.fillStyle = i < root.context.volume / 100 * 44 ? Nocturne.lavender : Nocturne.surface3;
                 c.fillRect(i * width / 44, (height - h) / 2, 2, h);
             }
         }
@@ -265,7 +266,7 @@ Rectangle {
                 width: intensity.availableWidth
                 height: 3
                 radius: 2
-                color: "#3a3043"
+                color: Nocturne.surface3
                 Rectangle { width: intensity.visualPosition * parent.width; height: 3; radius: 2; color: root.gold }
             }
             handle: Rectangle {

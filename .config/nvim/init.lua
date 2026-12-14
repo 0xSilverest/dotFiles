@@ -26,7 +26,7 @@ require("lazy").setup("plugins")
 
 require('modules')
 
-vim.cmd.colorscheme('twilightserpent')
+vim.cmd.colorscheme('nocturne')
 
 if vim.g.neovide then
     vim.g.neovide_input_use_logo = 1

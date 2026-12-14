@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
+import "palette"
 
 ShellRoot {
     id: root
@@ -40,7 +41,7 @@ ShellRoot {
                 usagePath:model.usagePath, usageHistory:model.usageHistory, usingLua:Hyprland.usingLua,
                 focusStatus:model.focusStatus, pendingFocus:model.pendingFocus,
                 results:model.results.length, selected:launcherView.selectedIndex,
-                screen:overlay.screen ? overlay.screen.name : "", primary:"#e6c385"});
+                screen:overlay.screen ? overlay.screen.name : "", primary:Nocturne.gold});
         }
     }
     Connections {

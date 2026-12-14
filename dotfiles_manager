@@ -11,6 +11,7 @@ CONFIGS=(
     hypr
     quickshell
     easyeffects
+    qt5ct
     qt6ct
     fish
     strawberry
@@ -69,12 +70,10 @@ create_symlink() {
     echo "  linked $target -> $source"
 }
 
-scrub_secrets() {
-    local sb="$DOT_FILES_DIR/.config/strawberry/strawberry.conf"
-    if [ -f "$sb" ]; then
-        sed -i -E 's/^(access_token|refresh_token|user_token|password)=.+/\1=/' "$sb"
-        echo "  scrubbed secrets from strawberry.conf"
-    fi
+setup_scrub_filter() {
+    git -C "$DOT_FILES_DIR" config filter.scrub.clean "sed -E 's/^(access_token|refresh_token|user_token|password)=.+/\\1=/'"
+    git -C "$DOT_FILES_DIR" config filter.scrub.smudge cat
+    git -C "$DOT_FILES_DIR" config filter.scrub.required true
 }
 
 sync_dotfiles() {
@@ -112,6 +111,7 @@ sync_dotfiles() {
     mkdir -p "$DOT_FILES_DIR/.config/nvim/"
     cp "$CONFIG_DIR/nvim/init.lua" "$DOT_FILES_DIR/.config/nvim/init.lua"
     rsync -a --delete "$CONFIG_DIR/nvim/lua/" "$DOT_FILES_DIR/.config/nvim/lua/"
+    rsync -a --delete "$CONFIG_DIR/nvim/colors/" "$DOT_FILES_DIR/.config/nvim/colors/"
     echo "  synced nvim"
 
     if [ -d "$BIN_DIR" ]; then
@@ -165,6 +165,7 @@ restore_dotfiles() {
     mkdir -p "$CONFIG_DIR/nvim"
     create_symlink "$DOT_FILES_DIR/.config/nvim/init.lua" "$CONFIG_DIR/nvim/init.lua"
     create_symlink "$DOT_FILES_DIR/.config/nvim/lua"      "$CONFIG_DIR/nvim/lua"
+    create_symlink "$DOT_FILES_DIR/.config/nvim/colors"   "$CONFIG_DIR/nvim/colors"
 
     if [ -d "$DOT_FILES_DIR/home" ]; then
         for file in "$DOT_FILES_DIR"/home/.[!.]* "$DOT_FILES_DIR"/home/*; do
@@ -190,14 +191,15 @@ restore_dotfiles() {
 
 case "${1:-}" in
     sync)
+        setup_scrub_filter
         sync_dotfiles
-        scrub_secrets
         cd "$DOT_FILES_DIR" || exit 1
         git add -A
         git commit -m "${2:-Backing up dotfiles}" || echo "Nothing to commit."
         echo "Committed to git."
         ;;
     restore)
+        setup_scrub_filter
         restore_dotfiles
         ;;
     *)
