@@ -60,63 +60,31 @@ else
     echo "Fish shell not found. Skipping default shell change."
 fi
 
-echo "Setting up Neovim environment variables..."
-fish -c "set -U EDITOR nvim"
-fish -c "set -U VISUAL nvim"
+if command -v xdg-mime &> /dev/null; then
+    echo "Setting default applications..."
+    set_default() {
+        local app="$1" mime
+        shift
+        for mime in "$@"; do
+            xdg-mime default "$app" "$mime"
+        done
+    }
 
-if [ -x "$(command -v xdg-mime)" ]; then
-    echo "Setting defaults..."
-    xdg-mime default org.kde.okular.desktop application/pdf
-
-    xdg-mime default thunar.desktop inode/directory
-
-    xdg-mime default zen.desktop x-scheme-handler/http
-    xdg-mime default zen.desktop x-scheme-handler/https
-    xdg-mime default zen.desktop text/html
-
-    xdg-mime default qview.desktop image/jpeg
-    xdg-mime default qview.desktop image/png
-    xdg-mime default qview.desktop image/gif
-    xdg-mime default qview.desktop image/bmp
-    xdg-mime default qview.desktop image/tiff
-
-    xdg-mime default mpv.desktop video/mp4
-    xdg-mime default mpv.desktop video/x-matroska
-    xdg-mime default mpv.desktop video/x-msvideo
-
-    xdg-mime default neovide.desktop text/plain
-    xdg-mime default neovide.desktop text/x-python
-    xdg-mime default neovide.desktop text/x-c++src
-    xdg-mime default neovide.desktop text/x-c
-    xdg-mime default neovide.desktop text/x-java
-    xdg-mime default neovide.desktop text/x-clojure
-    xdg-mime default neovide.desktop text/x-shellscript
-    xdg-mime default neovide.desktop text/x-makefile
-    xdg-mime default neovide.desktop text/x-markdown
-    xdg-mime default neovide.desktop application/x-yaml
-    xdg-mime default neovide.desktop application/xml
-
-    xdg-mime default kitty.desktop application/x-terminal-emulator
-
-    xdg-mime default org.kde.ark.desktop application/x-compress
-    xdg-mime default org.kde.ark.desktop application/x-compressed-tar
-    xdg-mime default org.kde.ark.desktop application/x-bzip-compressed-tar
-    xdg-mime default org.kde.ark.desktop application/x-tar
-    xdg-mime default org.kde.ark.desktop application/x-bzip
-    xdg-mime default org.kde.ark.desktop application/x-gzip
-    xdg-mime default org.kde.ark.desktop application/zip
-    xdg-mime default org.kde.ark.desktop application/x-7z-compressed
-    xdg-mime default org.kde.ark.desktop application/x-rar
-    xdg-mime default org.kde.ark.desktop application/x-xz-compressed-tar
-
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/mpeg
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/flac
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/x-wav
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/aac
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/x-m4a
-    xdg-mime default org.strawberrymusicplayer.strawberry.desktop audio/ogg
+    set_default org.kde.okular.desktop application/pdf
+    set_default thunar.desktop inode/directory
+    set_default zen.desktop x-scheme-handler/http x-scheme-handler/https text/html
+    set_default com.interversehq.qView.desktop image/jpeg image/png image/gif image/bmp image/tiff image/webp
+    set_default mpv.desktop video/mp4 video/x-matroska video/x-msvideo video/webm
+    set_default neovide.desktop text/plain text/x-python text/x-c++src text/x-c text/x-java \
+        text/x-clojure text/x-shellscript text/x-makefile text/x-markdown application/x-yaml application/xml
+    set_default kitty.desktop application/x-terminal-emulator
+    set_default peazip.desktop application/zip application/x-7z-compressed application/x-rar \
+        application/x-tar application/x-compressed-tar application/x-bzip-compressed-tar \
+        application/x-xz-compressed-tar application/x-bzip application/x-gzip application/x-compress
+    set_default org.strawberrymusicplayer.strawberry.desktop audio/mpeg audio/flac audio/x-wav \
+        audio/aac audio/x-m4a audio/ogg
 else
-    echo "xdg-mime not found. Skipping default PDF viewer setup."
+    echo "xdg-mime not found. Skipping default applications."
 fi
 
 echo "Setup complete please restart your pc."

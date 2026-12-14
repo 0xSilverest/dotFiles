@@ -14,9 +14,8 @@ mason.setup({
 mason_lspconfig.setup({
     ensure_installed = {
         "clangd", "bashls", "yamlls", "jsonls", "dockerls",
-        "gradle_ls", "zls", "jdtls", "eslint"
+        "gradle_ls", "zls", "eslint", "lua_ls"
     },
-    automatic_installation = true,
 })
 
 -- Keymaps are better set once via LspAttach autocmd rather than per-server
@@ -24,26 +23,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local bufnr = args.buf
         local client = vim.lsp.get_client_by_id(args.data.client_id)
-        local opts = { noremap = true, silent = true, buffer = bufnr }
+        local function map(lhs, rhs, desc)
+            vim.keymap.set('n', lhs, rhs, { silent = true, buffer = bufnr, desc = desc })
+        end
 
-        vim.keymap.set('n', 'gD',         vim.lsp.buf.declaration, opts)
-        vim.keymap.set('n', 'gd',         vim.lsp.buf.definition, opts)
-        vim.keymap.set('n', 'K',          vim.lsp.buf.hover, opts)
-        vim.keymap.set('n', 'gi',         vim.lsp.buf.implementation, opts)
-        vim.keymap.set('n', '<C-k>',      vim.lsp.buf.signature_help, opts)
-        vim.keymap.set('n', '<leader>wa', vim.lsp.buf.add_workspace_folder, opts)
-        vim.keymap.set('n', '<leader>wr', vim.lsp.buf.remove_workspace_folder, opts)
-        vim.keymap.set('n', '<leader>wl', function()
+        map('gD', vim.lsp.buf.declaration, 'Go to declaration')
+        map('gd', vim.lsp.buf.definition, 'Go to definition')
+        map('K', vim.lsp.buf.hover, 'Hover docs')
+        map('gi', vim.lsp.buf.implementation, 'Go to implementation')
+        map('gr', vim.lsp.buf.references, 'References')
+        map('<leader>wa', vim.lsp.buf.add_workspace_folder, 'Add workspace folder')
+        map('<leader>wr', vim.lsp.buf.remove_workspace_folder, 'Remove workspace folder')
+        map('<leader>wl', function()
             print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-        end, opts)
-        vim.keymap.set('n', '<leader>D',  vim.lsp.buf.type_definition, opts)
-        vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, opts)
-        vim.keymap.set('n', 'gr',         vim.lsp.buf.references, opts)
-        vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, opts)
-        vim.keymap.set('n', '<leader>so', require('telescope.builtin').lsp_document_symbols, opts)
-        vim.keymap.set('n', '<leader>f',  function()
-            vim.lsp.buf.format({ async = true })
-        end, opts)
+        end, 'List workspace folders')
+        map('<leader>D', vim.lsp.buf.type_definition, 'Type definition')
+        map('<leader>rn', vim.lsp.buf.rename, 'Rename symbol')
+        map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
+        map('<leader>so', function() require('telescope.builtin').lsp_document_symbols() end, 'Document symbols')
+        map('<leader>f', function() vim.lsp.buf.format({ async = true }) end, 'Format buffer')
 
         if client and client.server_capabilities.inlayHintProvider then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
@@ -56,14 +54,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
+vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
 
 vim.lsp.config('clangd', {
-    capabilities = capabilities,
     cmd = {
         "clangd",
         "--background-index",
-        "--suggest-missing-includes",
         "--clang-tidy",
         "--header-insertion=iwyu",
         "--query-driver=/usr/bin/gcc",
@@ -78,7 +74,6 @@ vim.lsp.config('clangd', {
 })
 
 vim.lsp.config('zls', {
-    capabilities = capabilities,
     settings = {
         zls = {
             enable_inlay_hints = true,
@@ -88,60 +83,7 @@ vim.lsp.config('zls', {
     },
 })
 
-vim.lsp.config('jdtls', {
-    capabilities = capabilities,
-    root_markers = { 'pom.xml', 'build.gradle', '.git' },
-    init_options = {
-        bundles = {}
-    },
-    settings = {
-        java = {
-            configuration = {
-                runtimes = {
-                    {
-                        name = "JavaSE-17",
-                        path = vim.fn.expand("~/.sdkman/candidates/java/17.0.10-tem/"),
-                        default = true
-                    },
-                    {
-                        name = "JavaSE-21",
-                        path = vim.fn.expand("~/.sdkman/candidates/java/21.0.5-tem/"),
-                    }
-                }
-            },
-            compile = {
-                nullAnalysis = { mode = "automatic" },
-            },
-            completion = {
-                favoriteStaticMembers = {
-                    "org.junit.jupiter.api.Assertions.*",
-                    "org.mockito.Mockito.*"
-                },
-                filteredTypes = {
-                    "com.sun.*",
-                    "io.micrometer.shaded.*"
-                }
-            },
-            sources = {
-                organizeImports = {
-                    starThreshold = 9999,
-                    staticStarThreshold = 9999
-                }
-            },
-            format = { enabled = true },
-            saveActions = {
-                organizeImports = true
-            }
-        }
-    },
-})
-
--- Servers with no extra config beyond capabilities
-for _, server in ipairs({ 'bashls', 'yamlls', 'jsonls', 'ts_ls', 'gradle_ls', 'eslint' }) do
-    vim.lsp.config(server, { capabilities = capabilities })
-end
-
 vim.lsp.enable({
-    'clangd', 'bashls', 'yamlls', 'jsonls', 'ts_ls', 'gradle_ls', 'zls', 'jdtls',
-    'eslint',
+    'clangd', 'bashls', 'yamlls', 'jsonls', 'ts_ls', 'gradle_ls', 'zls',
+    'eslint', 'lua_ls',
 })

@@ -5,13 +5,19 @@ augroup('YankHighlight', { clear = true })
 autocmd('TextYankPost', {
   group = 'YankHighlight',
   callback = function()
-    vim.highlight.on_yank({ higroup = 'IncSearch', timeout = '1000' })
+    vim.hl.on_yank({ higroup = 'IncSearch', timeout = 1000 })
   end
 })
 
 autocmd('BufWritePre', {
-  pattern = '',
-  command = ":%s/\\s\\+$//e"
+  callback = function(args)
+    if not vim.bo[args.buf].modifiable or vim.bo[args.buf].binary then
+      return
+    end
+    local view = vim.fn.winsaveview()
+    vim.cmd([[keeppatterns %s/\s\+$//e]])
+    vim.fn.winrestview(view)
+  end
 })
 
 autocmd('BufEnter', {

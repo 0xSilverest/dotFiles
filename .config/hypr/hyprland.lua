@@ -323,7 +323,7 @@ hl.bind("CTRL + ALT + K", hl.dsp.exec_cmd("quickshell kill --path ~/.config/quic
 hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("quickshell kill --path ~/.config/quickshell/shell.qml"))
 
 hl.bind("CTRL + SUPER + B", hl.dsp.exec_cmd("qutebrowser"))
-hl.bind("CTRL + SUPER + N", hl.dsp.exec_cmd("kitty -e nnn"))
+hl.bind("CTRL + SUPER + N", hl.dsp.exec_cmd("kitty -e yazi"))
 -- hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd("hyprctl dispatch togglefloating"))
 
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))

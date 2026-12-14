@@ -6,3 +6,5 @@ bin/server-executable-1.0-SNAPSHOT.jar
 docs/
 .superpowers/
 __pycache__/
+CLAUDE.md
+AGENTS.md

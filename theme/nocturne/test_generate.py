@@ -410,6 +410,32 @@ class FishTests(unittest.TestCase):
             self.assertNotRegex(line, r"fish_(pager_)?color|__fish_git_prompt_color|\b[0-9a-fA-F]{6}\b", line)
 
 
+class YaziTests(unittest.TestCase):
+    def setUp(self):
+        import tomllib
+        self.out = RENDERERS[".config/yazi/theme.toml"](palette())
+        self.theme = tomllib.loads(self.out)
+
+    def test_parses_with_expected_sections(self):
+        for section in ("mgr", "tabs", "mode", "indicator", "status", "which", "help", "filetype"):
+            self.assertIn(section, self.theme)
+
+    def test_uses_palette_colors(self):
+        self.assertEqual(self.theme["mgr"]["cwd"]["fg"], "#e6c385")
+        self.assertEqual(self.theme["indicator"]["current"]["bg"], "#4b3d56")
+        self.assertEqual(self.theme["mode"]["select_main"]["bg"], "#b3a0ce")
+
+    def test_every_color_is_hex(self):
+        colors = re.findall(r'(?:fg|bg) = "([^"]+)"', self.out)
+        self.assertTrue(colors)
+        for color in colors:
+            self.assertRegex(color, r"^#[0-9a-f]{6}$")
+
+    def test_directories_colored(self):
+        rules = self.theme["filetype"]["rules"]
+        self.assertIn({"url": "*/", "fg": "#8ea9cc"}, rules)
+
+
 class HyprlockMarkupTests(unittest.TestCase):
     def test_hex_variable_for_markup(self):
         self.assertIn("$mutedHex = ##8a8197\n", RENDERERS[".config/hypr/hyprlock-colors.conf"](palette()))

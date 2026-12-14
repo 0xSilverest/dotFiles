@@ -1,62 +1,50 @@
 local map = vim.keymap.set
 
 -- NvimTree shortcuts
-map('n', '<C-s>', ':Oil<CR>', { silent = true })
+map('n', '<C-s>', ':Oil<CR>', { silent = true, desc = 'File explorer (Oil)' })
 
 -- Traversing splits
-map('n', '<C-J>', '<C-W><C-J>', { silent = true })
-map('n', '<C-K>', '<C-W><C-K>', { silent = true })
-map('n', '<C-L>', '<C-W><C-L>', { silent = true })
-map('n', '<C-H>', '<C-W><C-H>', { silent = true })
+map('n', '<C-J>', '<C-W><C-J>', { silent = true, desc = 'Window down' })
+map('n', '<C-K>', '<C-W><C-K>', { silent = true, desc = 'Window up' })
+map('n', '<C-L>', '<C-W><C-L>', { silent = true, desc = 'Window right' })
+map('n', '<C-H>', '<C-W><C-H>', { silent = true, desc = 'Window left' })
 
 -- Trouble
-map("n", "<leader>xx", "<cmd>Trouble<cr>", { silent = true })
-map("n", "<leader>xw", "<cmd>Trouble workspace_diagnostics<cr>", { silent = true })
-map("n", "<leader>xd", "<cmd>Trouble document_diagnostics<cr>", { silent = true })
-map("n", "<leader>xl", "<cmd>Trouble loclist<cr>", { silent = true })
-map("n", "<leader>xq", "<cmd>Trouble quickfix<cr>", { silent = true })
-map("n", "gR", "<cmd>Trouble lsp_references<cr>", { silent = true })
+map("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", { silent = true, desc = 'Diagnostics (all)' })
+map("n", "<leader>xw", "<cmd>Trouble diagnostics toggle<cr>", { silent = true, desc = 'Diagnostics (workspace)' })
+map("n", "<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { silent = true, desc = 'Diagnostics (buffer)' })
+map("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>", { silent = true, desc = 'Location list' })
+map("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { silent = true, desc = 'Quickfix list' })
+map("n", "gR", "<cmd>Trouble lsp_references toggle<cr>", { silent = true, desc = 'References (Trouble)' })
 
 -- Hop
-map("n", "fw", "<cmd>HopWord<cr>", { silent = true })
-map("n", "fl", "<cmd>HopLine<cr>", { silent = true })
-map("n", "fp", "<cmd>HopPattern<cr>", { silent = true })
+map("n", "<leader>hw", "<cmd>HopWord<cr>", { silent = true, desc = 'Hop to word' })
+map("n", "<leader>hl", "<cmd>HopLine<cr>", { silent = true, desc = 'Hop to line' })
+map("n", "<leader>hp", "<cmd>HopPattern<cr>", { silent = true, desc = 'Hop to pattern' })
 
 -- Telescope (lazy-loaded)
-local telescope_loaded = false
-local function load_telescope()
-    if not telescope_loaded then
-        telescope_loaded = true
-        local telescope = require('telescope.builtin')
-        map('n', '<leader>tb', telescope.buffers, { silent = true })
-        map('n', '<leader>tf', function() telescope.find_files({previewer = false}) end, { silent = true })
-        map('n', '<leader>tbf', telescope.current_buffer_fuzzy_find, { silent = true })
-        map('n', '<leader>th', telescope.help_tags, { silent = true })
-        map('n', '<leader>tt', telescope.tags, { silent = true })
-        map('n', '<leader>td', telescope.grep_string, { silent = true })
-        map('n', '<leader>tg', telescope.live_grep, { silent = true })
-        map('n', '<leader>fh', telescope.help_tags)
-        map('n', '<leader>to', function() telescope.tags{only_current_buffer = true} end, { silent = true })
-        map('n', '<leader>tm', function() require('telescope').extensions.metals.commands() end, { silent = true })
-    end
+local function ts(picker, opts)
+    return function() require('telescope.builtin')[picker](opts) end
 end
 
--- Create lazy-loaded Telescope mappings
-local telescope_keys = {'tb', 'tf', 'tbf', 'th', 'tt', 'td', 'tg', 'to', 'tm'}
-for _, key in ipairs(telescope_keys) do
-    map('n', '<leader>' .. key, function()
-        load_telescope()
-        vim.api.nvim_input('<leader>' .. key)
-    end, { silent = true })
-end
+map('n', '<leader>tb', ts('buffers'), { silent = true, desc = 'Buffers' })
+map('n', '<leader>tf', ts('find_files', { previewer = false }), { silent = true, desc = 'Find files' })
+map('n', '<leader>tbf', ts('current_buffer_fuzzy_find'), { silent = true, desc = 'Fuzzy find in buffer' })
+map('n', '<leader>th', ts('help_tags'), { silent = true, desc = 'Help tags' })
+map('n', '<leader>tt', ts('tags'), { silent = true, desc = 'Tags' })
+map('n', '<leader>td', ts('grep_string'), { silent = true, desc = 'Grep word under cursor' })
+map('n', '<leader>tg', ts('live_grep'), { silent = true, desc = 'Live grep' })
+map('n', '<leader>to', ts('tags', { only_current_buffer = true }), { silent = true, desc = 'Tags in buffer' })
+map('n', '<leader>tk', ts('keymaps'), { silent = true, desc = 'Search keymaps' })
+map('n', '<leader>tm', function() require('telescope').extensions.metals.commands() end, { silent = true, desc = 'Metals commands' })
 
 -- Resize
-map('n', '<leader>rs', '<cmd>SmartResizeMode<CR>', { silent = true })
+map('n', '<leader>rs', '<cmd>SmartResizeMode<CR>', { silent = true, desc = 'Resize mode' })
 
 -- Buffer navigation
-map('n', '<leader>bn', ':bnext<CR>')
-map('n', '<leader>bp', ':bprevious<CR>')
-map('n', '<leader>bd', ':bdelete<CR>')
+map('n', '<leader>bn', ':bnext<CR>', { desc = 'Next buffer' })
+map('n', '<leader>bp', ':bprevious<CR>', { desc = 'Previous buffer' })
+map('n', '<leader>bd', ':bdelete<CR>', { desc = 'Delete buffer' })
 
 -- Quick save
-map('n', '<leader>s', ':w<CR>')
+map('n', '<leader>s', ':w<CR>', { desc = 'Save' })

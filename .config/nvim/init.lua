@@ -1,8 +1,10 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
+    "--filter=blob:none",
+    "--branch=stable",
     "https://github.com/folke/lazy.nvim.git",
     lazypath,
   })
@@ -21,7 +23,6 @@ vim.cmd([[
   cnoreabbrev Qw wq
 ]])
 
-require('plugins')
 require("lazy").setup("plugins")
 
 require('modules')
@@ -35,10 +36,10 @@ if vim.g.neovide then
     vim.api.nvim_set_keymap('t', '<D-v>', '<C-R>+', { noremap = true, silent = true})
     vim.api.nvim_set_keymap('v', '<D-v>', '<C-R>+', { noremap = true, silent = true})
 
-    vim.o.guifont = "FiraCode Nerd Font:h12"
+    vim.o.guifont = "Fira Code:h12"
 
     vim.g.neovide_line_space = 0
-    vim.g.neovide_transparency = 0.93
+    vim.g.neovide_opacity = 0.93
 
     vim.g.neovide_refresh_rate = 90
 

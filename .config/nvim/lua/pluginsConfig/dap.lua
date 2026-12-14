@@ -34,17 +34,6 @@ dap.configurations.scala = {
   },
 }
 
-dap.configurations.java = {
-  {
-    type = "scala",
-    request = "launch",
-    name = "Run or Test",
-    metals = {
-      runType = "runOrTestFile",
-    },
-  },
-}
-
 dap.configurations.sbt = {
   {
     type = "scala",

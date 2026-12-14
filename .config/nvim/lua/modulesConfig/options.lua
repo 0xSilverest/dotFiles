@@ -1,6 +1,5 @@
 local o = vim.opt
 
-o.encoding = "UTF-8"
 o.number = true
 o.relativenumber = true
 o.startofline = false
@@ -19,7 +18,6 @@ o.mouse = 'a'
 o.shell = "/usr/bin/bash"
 o.laststatus = 2
 o.pumheight = 10
-o.re = 0
 o.timeoutlen = 400
 o.updatetime = 1000
 o.joinspaces = false
@@ -33,5 +31,3 @@ o.shiftwidth = 4
 o.expandtab = true
 o.clipboard = "unnamedplus"
 o.wildmode = "longest,list"
-
-vim.cmd('syntax on')

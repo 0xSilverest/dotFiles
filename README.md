@@ -20,11 +20,12 @@ Georgi Karadenizov : ![Wallpaper](https://www.artstation.com/artwork/LRPJBP)
 | Shell | [fish](.config/fish) |
 | Editor | [Neovim](.config/nvim) |
 | File Manager | [Thunar](.config/gtk-3.0) |
+| Terminal File Manager | [yazi](.config/yazi) |
 | Launcher | [Quickshell](.config/quickshell/launcher) |
 
 ### Theme
 
-Twilight Serpent Nocturne. One palette, `theme/nocturne/palette.toml`, generates the colors for GTK 3, Qt, kitty, Hyprland, hyprlock, Neovim, Quickshell and the SDDM login screen. Edit the palette, then run `python3 theme/nocturne/generate.py`. See [theme/nocturne/README.md](theme/nocturne/README.md).
+Twilight Serpent Nocturne. One palette, `theme/nocturne/palette.toml`, generates the colors for GTK 3, Qt, kitty, fish, yazi, Hyprland, hyprlock, Neovim, Quickshell and the SDDM login screen. Edit the palette, then run `python3 theme/nocturne/generate.py`. See [theme/nocturne/README.md](theme/nocturne/README.md).
 
 ### Fixes
 

@@ -1,56 +1,33 @@
 #!/bin/bash
-
-install_package() {
-    if ! zypper search -i "$1" &> /dev/null; then
-        echo "Installing $1..."
-        sudo zypper in --no-confirm "$1"
-    else
-        echo "$1 is already installed."
-    fi
-}
+set -euo pipefail
 
 echo "Starting development environment setup..."
 
-echo "Adding Packman repository..."
-sudo zypper ar -cfp 90 'https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/' packman
-sudo zypper dup --from packman --allow-vendor-change --no-confirm
-
 tools=(
-    git node yarn npm fish neovim ripgrep fzf fd libstdc++-devel
-    tree-sitter-devel gcc-c++ zlib-devel gmp-devel gcc make
-    zip docker libyaml-devel SDL2-devel SDL2_ttf-devel
+    git nodejs-default npm-default yarn
+    gcc gcc-c++ make libstdc++-devel tree-sitter tree-sitter-devel
+    zlib-devel gmp-devel libyaml-devel
+    sdl2-compat-devel SDL2_ttf-devel
+    zip docker
 )
 
-for tool in "${tools[@]}"; do
-    install_package "$tool"
-done
+sudo zypper in --no-confirm "${tools[@]}"
 
-echo "Installing language-specific tools..."
+echo "Installing SDKMAN and JVM languages..."
 
 if [ ! -d "$HOME/.sdkman" ]; then
-    curl -s "https://get.sdkman.io" | bash
+    curl -fsSL "https://get.sdkman.io?rcupdate=false" | bash
 fi
 
-fish -c "
-    source ~/.sdkman/bin/sdkman-init.fish
-    sdk install java 17.0.10-tem
-    sdk install java 22.0.2-graalce
-    sdk install kotlin
-    sdk install gradle
-    sdk install maven
-    sdk install scala
-"
+bash -c '
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+    graal="$(sdk list java | grep -oE "[0-9][0-9.]*-graalce" | sort -V | tail -1)"
+    for candidate in "java" "java $graal" kotlin gradle maven scala; do
+        yes | sdk install $candidate || echo "warn: sdk install $candidate failed"
+    done
+'
 
 echo "Setting up Neovim plugins..."
-
-LAZY_PATH="${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/lazy/lazy.nvim
-if [ ! -d "$LAZY_PATH" ]; then
-  echo "Installing Lazy plugin manager for Neovim..."
-  git clone --filter=blob:none https://github.com/folke/lazy.nvim.git --branch=stable "$LAZY_PATH"
-else
-  echo "Lazy plugin manager is already installed."
-fi
-
 nvim --headless "+Lazy! sync" +qa
 
 echo "Development environment setup complete!"

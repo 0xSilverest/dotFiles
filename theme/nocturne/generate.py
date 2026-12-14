@@ -372,6 +372,135 @@ def render_fish(p: Palette) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _yazi_style(p: Palette, fg: str | None = None, bg: str | None = None, **flags: bool) -> str:
+    parts = []
+    if fg:
+        parts.append(f'fg = "{p[fg]}"')
+    if bg:
+        parts.append(f'bg = "{p[bg]}"')
+    parts.extend(f"{k} = {'true' if v else 'false'}" for k, v in flags.items())
+    return "{ " + ", ".join(parts) + " }" if parts else "{}"
+
+
+YAZI_SECTIONS: tuple[tuple[str, tuple[tuple[str, dict], ...]], ...] = (
+    ("mgr", (
+        ("cwd", {"fg": "gold", "bold": True}),
+        ("find_keyword", {"fg": "gold", "bold": True, "underline": True}),
+        ("find_position", {"fg": "lavender", "bold": True}),
+        ("symlink_target", {"fg": "softTeal", "italic": True}),
+        ("marker_copied", {"fg": "sage", "bg": "sage"}),
+        ("marker_cut", {"fg": "error", "bg": "error"}),
+        ("marker_marked", {"fg": "softTeal", "bg": "softTeal"}),
+        ("marker_selected", {"fg": "gold", "bg": "gold"}),
+        ("count_copied", {"fg": "bg", "bg": "sage"}),
+        ("count_cut", {"fg": "bg", "bg": "error"}),
+        ("count_selected", {"fg": "bg", "bg": "gold"}),
+        ("border_style", {"fg": "borderInactive"}),
+    )),
+    ("tabs", (
+        ("active", {"fg": "bg", "bg": "gold", "bold": True}),
+        ("inactive", {"fg": "fg", "bg": "surface1"}),
+    )),
+    ("mode", (
+        ("normal_main", {"fg": "bg", "bg": "gold", "bold": True}),
+        ("normal_alt", {"fg": "gold", "bg": "surface2"}),
+        ("select_main", {"fg": "bg", "bg": "lavender", "bold": True}),
+        ("select_alt", {"fg": "lavender", "bg": "surface2"}),
+        ("unset_main", {"fg": "bg", "bg": "rose", "bold": True}),
+        ("unset_alt", {"fg": "rose", "bg": "surface2"}),
+    )),
+    ("indicator", (
+        ("parent", {"fg": "fg", "bg": "selection"}),
+        ("current", {"fg": "fg", "bg": "selectionFocused", "bold": True}),
+        ("preview", {"fg": "fg", "bg": "selection"}),
+    )),
+    ("status", (
+        ("perm_sep", {"fg": "muted"}),
+        ("perm_type", {"fg": "sage"}),
+        ("perm_read", {"fg": "gold"}),
+        ("perm_write", {"fg": "error"}),
+        ("perm_exec", {"fg": "softTeal"}),
+        ("progress_label", {"fg": "fg", "bold": True}),
+        ("progress_normal", {"fg": "sage", "bg": "surface2"}),
+        ("progress_error", {"fg": "error", "bg": "surface2"}),
+    )),
+    ("which", (
+        ("border", {"fg": "borderActive"}),
+        ("mask", {"bg": "abyss"}),
+        ("cand", {"fg": "softTeal"}),
+        ("rest", {"fg": "muted"}),
+        ("desc", {"fg": "lavender"}),
+        ("separator_style", {"fg": "muted"}),
+    )),
+    ("confirm", (
+        ("border", {"fg": "borderActive"}),
+        ("title", {"fg": "gold"}),
+        ("btn_yes", {"fg": "bg", "bg": "gold"}),
+    )),
+    ("spot", (
+        ("border", {"fg": "borderActive"}),
+        ("title", {"fg": "gold"}),
+        ("tbl_col", {"fg": "dustyBlue"}),
+        ("tbl_cell", {"fg": "bg", "bg": "gold"}),
+    )),
+    ("notify", (
+        ("title_info", {"fg": "info"}),
+        ("title_warn", {"fg": "warning"}),
+        ("title_error", {"fg": "error"}),
+    )),
+    ("pick", (
+        ("border", {"fg": "borderActive"}),
+        ("active", {"fg": "lavender", "bold": True}),
+    )),
+    ("input", (
+        ("border", {"fg": "borderActive"}),
+        ("title", {"fg": "gold"}),
+        ("selected", {"fg": "fg", "bg": "selectionFocused"}),
+    )),
+    ("cmp", (
+        ("border", {"fg": "borderActive"}),
+        ("active", {"fg": "fg", "bg": "selectionFocused"}),
+    )),
+    ("tasks", (
+        ("border", {"fg": "borderActive"}),
+        ("title", {"fg": "gold"}),
+        ("hovered", {"fg": "lavender", "bold": True}),
+    )),
+    ("help", (
+        ("border", {"fg": "borderActive"}),
+        ("chord", {"fg": "softTeal"}),
+        ("desc", {"fg": "muted"}),
+        ("hovered", {"fg": "fg", "bg": "selectionFocused", "bold": True}),
+    )),
+)
+
+YAZI_FILETYPES: tuple[tuple[str, str], ...] = (
+    ('mime = "image/*"', "gold"),
+    ('mime = "{audio,video}/*"', "lavender"),
+    ('mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}"', "rose"),
+    ('mime = "application/{pdf,doc,rtf,epub*}"', "sage"),
+    ('url = "*", is = "orphan"', "error"),
+    ('url = "*", is = "exec"', "sage"),
+    ('url = "*/"', "dustyBlue"),
+)
+
+
+def render_yazi(p: Palette) -> str:
+    lines = []
+    for section, entries in YAZI_SECTIONS:
+        lines.append(f"[{section}]")
+        width = max(len(key) for key, _ in entries)
+        for key, style in entries:
+            lines.append(f"{key.ljust(width)} = {_yazi_style(p, **style)}")
+        lines.append("")
+    lines.append("[filetype]")
+    lines.append("rules = [")
+    for match, color in YAZI_FILETYPES:
+        lines.append(f'    {{ {match}, fg = "{p[color]}" }},')
+    lines.append("]")
+    return "\n".join(lines) + "\n"
+
+
 RENDERERS: dict[str, Callable[[Palette], str]] = {
     ".config/fish/conf.d/nocturne.fish": render_fish,
     **{f"{d}/Nocturne.qml": render_qml_palette for d in QML_PALETTE_DIRS},
@@ -385,6 +514,7 @@ RENDERERS: dict[str, Callable[[Palette], str]] = {
     ".config/gtk-4.0/gtk.css": render_gtk4,
     "theme/nocturne/PALETTE.md": render_palette_md,
     ".config/kitty/nocturne.conf": render_kitty,
+    ".config/yazi/theme.toml": render_yazi,
 }
 
 

@@ -16,9 +16,9 @@ CONFIGS=(
     fish
     strawberry
     kitty
+    yazi
     gtk-3.0
     gtk-4.0
-    omf
 )
 
 same_link() {
@@ -110,6 +110,7 @@ sync_dotfiles() {
 
     mkdir -p "$DOT_FILES_DIR/.config/nvim/"
     cp "$CONFIG_DIR/nvim/init.lua" "$DOT_FILES_DIR/.config/nvim/init.lua"
+    cp "$CONFIG_DIR/nvim/lazy-lock.json" "$DOT_FILES_DIR/.config/nvim/lazy-lock.json"
     rsync -a --delete "$CONFIG_DIR/nvim/lua/" "$DOT_FILES_DIR/.config/nvim/lua/"
     rsync -a --delete "$CONFIG_DIR/nvim/colors/" "$DOT_FILES_DIR/.config/nvim/colors/"
     echo "  synced nvim"
@@ -164,6 +165,7 @@ restore_dotfiles() {
 
     mkdir -p "$CONFIG_DIR/nvim"
     create_symlink "$DOT_FILES_DIR/.config/nvim/init.lua" "$CONFIG_DIR/nvim/init.lua"
+    create_symlink "$DOT_FILES_DIR/.config/nvim/lazy-lock.json" "$CONFIG_DIR/nvim/lazy-lock.json"
     create_symlink "$DOT_FILES_DIR/.config/nvim/lua"      "$CONFIG_DIR/nvim/lua"
     create_symlink "$DOT_FILES_DIR/.config/nvim/colors"   "$CONFIG_DIR/nvim/colors"
 

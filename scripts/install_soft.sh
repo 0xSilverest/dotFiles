@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 print_usage() {
     echo "Usage: $0 [--gaming] [--nvidia] [--creative-suite]"
@@ -22,11 +23,22 @@ while [[ "$#" -gt 0 ]]; do
     shift
 done
 
+add_repo() {
+    local alias="$1" url="$2"
+    if ! zypper lr "$alias" &> /dev/null; then
+        echo "Adding repository $alias..."
+        sudo zypper ar -f "$url" "$alias"
+    fi
+}
+
 echo "Installing personal software..."
+
+add_repo home_AvengeMedia_danklinux \
+    'https://download.opensuse.org/repositories/home:/AvengeMedia:/danklinux/openSUSE_Tumbleweed/'
+sudo zypper --gpg-auto-import-keys ref
 
 wm_de=(
     hyprland hyprpaper hyprlock hypridle
-    hyprland-fish-completion
     thunar quickshell
     grim slurp wl-clipboard
 )
@@ -36,12 +48,14 @@ terminal_utils=(
     ripgrep-bash-completion ripgrep-fish-completion
     bottom fzf fd neovim
     jq nnn zoxide cnf
+    yazi poppler-tools ImageMagick resvg 7zip
 )
 
 system_utils=(
     udiskie NetworkManager
     NetworkManager-applet qt6ct brightnessctl
     qt5ct gtk3-tools libnotify-tools xrandr
+    opi flatpak
 )
 
 viewers=(
@@ -50,26 +64,26 @@ viewers=(
 
 tools=(
     mpv playerctl ffmpeg-7 qbittorrent
-    audacity obs-studio unrar
-    bitwarden neovide easyeffects strawberry
+    audacity obs-studio unrar peazip
+    neovide easyeffects strawberry
     MozillaThunderbird mpd qutebrowser
 )
 
 fonts=(
-    symbols-only-nerd-fonts iosevka-fonts
+    nerdfonts-symbolsonly-fonts iosevka-fonts
     google-noto-fonts fira-code-fonts
     fontawesome-fonts fontawesome-fonts-web
     google-noto-sans-cjk-fonts google-noto-coloremoji-fonts
     jetbrains-mono-fonts adobe-sourcesanspro-fonts
-    droid-fonts liberation-fonts
+    google-droid-fonts liberation-fonts
+)
+
+flatpaks=(
+    com.bitwarden.desktop
 )
 
 laptop=(
     tlp powertop intel-media-driver
-)
-
-nvidia=(
-    openSUSE-repos-Tumbleweed-NVIDIA nvidia-settings
 )
 
 creative_suite=(
@@ -78,22 +92,21 @@ creative_suite=(
 
 gaming=(
     steam wine wine-gecko wine-mono winetricks
-    protonhax vulkan-tools vulkan-devel
+    vulkan-tools vulkan-devel
     vulkan-headers Mesa vkd3d-devel
     gamemode mangohud lutris
 )
 
-softs=(
+packages_to_install=(
     "${wm_de[@]}"
     "${terminal_utils[@]}"
     "${system_utils[@]}"
     "${viewers[@]}"
     "${tools[@]}"
-    "${fonts[@]}")
+    "${fonts[@]}"
+)
 
-packages_to_install=("${softs[@]}")
-
-case "$(hostnamectl chassis 2>/dev/null)" in
+case "$(hostnamectl chassis 2>/dev/null || true)" in
     laptop|tablet|convertible) packages_to_install+=("${laptop[@]}") ;;
 esac
 
@@ -101,23 +114,30 @@ if [ "$install_creative_suite" = true ]; then
     packages_to_install+=("${creative_suite[@]}")
 fi
 
-if [ "$install_nvidia" = true ]; then
-    packages_to_install+=("${nvidia[@]}")
-fi
-
 if [ "$install_gaming" = true ]; then
     packages_to_install+=("${gaming[@]}")
 fi
 
-unique_packages=($(printf '%s\n' "${packages_to_install[@]}" | sort -u))
+mapfile -t unique_packages < <(printf '%s\n' "${packages_to_install[@]}" | sort -u)
 
 echo "Installing ${#unique_packages[@]} packages..."
 sudo zypper in --no-confirm "${unique_packages[@]}"
 
-echo "Running additional setup steps..."
+if [ "$install_nvidia" = true ]; then
+    echo "Installing NVIDIA repository and drivers..."
+    sudo zypper in --no-confirm openSUSE-repos-Tumbleweed-NVIDIA
+    sudo zypper --gpg-auto-import-keys ref
+    sudo zypper inr --no-confirm
+    sudo zypper in --no-confirm nvidia-settings
+fi
 
+echo "Installing codecs from Packman..."
 opi codecs -n
 
-fc-cache -f -v
+echo "Installing flatpaks..."
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak install -y --noninteractive flathub "${flatpaks[@]}"
+
+fc-cache -f
 
 echo "Software install complete."

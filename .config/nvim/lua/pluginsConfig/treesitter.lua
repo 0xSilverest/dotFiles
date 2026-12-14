@@ -2,8 +2,9 @@
 -- Parsers are installed explicitly; features are enabled per-buffer.
 local parsers = {
     "scala", "java", "bash", "yaml", "json",
-    "fish", "lua", "css", "html", "c", "clojure",
-    "zig", "javascript", "python"
+    "fish", "lua", "css", "html", "c", "cpp", "clojure",
+    "zig", "javascript", "typescript", "python", "dockerfile",
+    "markdown", "markdown_inline", "vim", "vimdoc", "query"
 }
 
 -- Install/keep parsers up to date (async; no-op if already installed).

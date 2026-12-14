@@ -1,4 +1,4 @@
-metals_config = require("metals").bare_config()
+local metals_config = require("metals").bare_config()
 
 metals_config.settings = {
   showImplicitArguments = true,
@@ -8,21 +8,17 @@ metals_config.settings = {
   enableSemanticHighlighting = true,
 }
 
-metals_config.capabilities = require("cmp_nvim_lsp").default_capabilities()
+metals_config.capabilities = require("blink.cmp").get_lsp_capabilities()
 metals_config.init_options.statusBarProvider = "on"
 metals_config.init_options.treeViewProvider = true
 
 metals_config.on_attach = function(client, bufnr)
   require("metals").setup_dap()
 
-  vim.keymap.set("n", "<leader>mc", require("metals").compile_cascade)
-  vim.keymap.set("n", "<leader>mt", require("metals").type_of_range)
-  vim.keymap.set("n", "<leader>mi", require("metals").toggle_setting)
-
-  vim.keymap.set("n", "gd", vim.lsp.buf.definition)
-  vim.keymap.set("n", "K", vim.lsp.buf.hover)
-  vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
-  vim.keymap.set("n", "gr", vim.lsp.buf.references)
+  local opts = { buffer = bufnr }
+  vim.keymap.set("n", "<leader>mc", require("metals").compile_cascade, vim.tbl_extend("force", opts, { desc = "Compile cascade" }))
+  vim.keymap.set("n", "<leader>mt", require("metals").type_of_range, vim.tbl_extend("force", opts, { desc = "Type of range" }))
+  vim.keymap.set("n", "<leader>mi", require("metals").toggle_setting, vim.tbl_extend("force", opts, { desc = "Toggle setting" }))
 end
 
 local api = vim.api

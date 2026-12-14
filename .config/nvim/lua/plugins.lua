@@ -16,32 +16,38 @@ return {
     {
         'neovim/nvim-lspconfig',
         dependencies = {
-            'williamboman/mason.nvim',
-            'williamboman/mason-lspconfig.nvim',
-            { 'j-hui/fidget.nvim', tag = 'legacy', opts = {} },
-            'folke/neodev.nvim',
-            'hrsh7th/nvim-cmp',
-            'L3MON4D3/LuaSnip',
-            'saadparwaiz1/cmp_luasnip',
-            'hrsh7th/cmp-nvim-lsp',
-            'rafamadriz/friendly-snippets',
-            'ray-x/lsp_signature.nvim',
+            'mason-org/mason.nvim',
+            'mason-org/mason-lspconfig.nvim',
+            { 'j-hui/fidget.nvim', opts = {} },
+            'saghen/blink.cmp',
         },
         config = function()
             require('pluginsConfig.lsp')
-            require('pluginsConfig.cmp')
         end
+    },
+    {
+        'saghen/blink.cmp',
+        version = '1.*',
+        dependencies = { 'rafamadriz/friendly-snippets' },
+        config = function()
+            require('pluginsConfig.blink')
+        end
+    },
+    {
+        'folke/lazydev.nvim',
+        ft = 'lua',
+        opts = {
+            library = {
+                { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+            },
+        },
     },
     {
       "folke/trouble.nvim",
       dependencies = "nvim-tree/nvim-web-devicons",
-      config = function()
-        require("trouble").setup {
-            auto_open = false,
-            auto_close = true,
-            use_diagnostic_signs = true
-        }
-      end
+      opts = {
+        auto_close = true,
+      }
     },
     {
       'scalameta/nvim-metals',
@@ -120,7 +126,7 @@ return {
                 sections = {
                    lualine_a = {'mode'},
                    lualine_b = {'branch'},
-                   lualine_c = {'filename', 'lsp'},
+                   lualine_c = {'filename', 'lsp_status'},
                    lualine_x = {'encoding', 'fileformat', 'filetype'},
                    lualine_y = {'progress'},
                    lualine_z = {'location'}
@@ -176,7 +182,6 @@ return {
       end
     },
     { 'mrjones2014/smart-splits.nvim', build = './kitty/install-kittens.bash' },
-    { 'nvim-focus/focus.nvim', version = '*' },
     {
         'windwp/nvim-autopairs',
         event = "InsertEnter",
@@ -187,7 +192,23 @@ return {
     {
         'folke/which-key.nvim',
         event = "VeryLazy",
-        opts = {}
+        opts = {
+            preset = 'modern',
+            spec = {
+                { '<leader>t', group = 'Telescope' },
+                { '<leader>x', group = 'Trouble' },
+                { '<leader>h', group = 'Hop' },
+                { '<leader>b', group = 'Buffers' },
+                { '<leader>m', group = 'Metals' },
+                { '<leader>w', group = 'Workspace' },
+                { '<leader>r', group = 'Rename / Resize' },
+                { '<leader>c', group = 'Code' },
+                { '<leader>s', group = 'Save / Symbols' },
+            },
+        },
+        keys = {
+            { '<leader>?', function() require('which-key').show({ global = true }) end, desc = 'All keymaps' },
+        },
     },
 
     -- Highlight other uses of the word under the cursor
