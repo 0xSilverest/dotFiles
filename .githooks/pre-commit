@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+git diff --cached --name-only | grep -q '^theme/\|^\.config/' || exit 0
+
+if ! out="$(python3 -m unittest discover -s theme/nocturne 2>&1)"; then
+    echo "$out"
+    echo "pre-commit: theme tests failed, commit aborted (bypass with --no-verify)"
+    exit 1
+fi

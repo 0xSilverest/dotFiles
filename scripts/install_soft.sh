@@ -47,7 +47,7 @@ terminal_utils=(
     kitty fish bat eza ncdu ripgrep
     ripgrep-bash-completion ripgrep-fish-completion
     bottom fzf fd neovim
-    jq nnn zoxide cnf
+    jq zoxide cnf
     yazi poppler-tools ImageMagick resvg 7zip
 )
 

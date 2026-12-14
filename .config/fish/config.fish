@@ -19,13 +19,6 @@ fish_add_path -ga $HOME/bin $HOME/.local/bin $HOME/.local/share/coursier/bin $HO
 
 test -r $HOME/.opam/opam-init/init.fish; and source $HOME/.opam/opam-init/init.fish >/dev/null 2>&1
 
-set -gx NNN_BMS 'd:~/Documents;u:~/Cam Uploads;D:~/Downloads/'
-set -gx NNN_SSHFS 'sshfs -o follow_symlinks'
-set -gx NNN_FCOLORS 0404040000000600010F0F02
-set -gx NNN_TRASH 1
-set -gx NNN_FIFO /tmp/nnn.fifo
-set -gx NNN_PLUG 'z:fzopen;j:autojump;p:preview-tui;t:preview-tui-ext;n:!neovide;'
-
 if status is-interactive
     command -q zoxide; and zoxide init fish | source
 end

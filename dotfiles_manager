@@ -76,6 +76,109 @@ setup_scrub_filter() {
     git -C "$DOT_FILES_DIR" config filter.scrub.required true
 }
 
+setup_git_hooks() {
+    [ -d "$DOT_FILES_DIR/.githooks" ] || return 0
+    git -C "$DOT_FILES_DIR" config core.hooksPath .githooks
+}
+
+app_for_config() {
+    case "$1" in
+        hypr) echo Hyprland ;;
+        quickshell) echo qs ;;
+        gtk-3.0|gtk-4.0) ;;
+        *) echo "$1" ;;
+    esac
+}
+
+DOCTOR_ISSUES=0
+
+doctor_ok() { printf '  \033[32mok\033[0m    %s\n' "$1"; }
+doctor_bad() { printf '  \033[31mFAIL\033[0m  %s\n' "$1"; DOCTOR_ISSUES=$((DOCTOR_ISSUES + 1)); }
+
+doctor_link() {
+    local source="$1" target="$2"
+    if same_link "$target" "$source"; then
+        doctor_ok "${target/#$HOME/\~}"
+    elif [ -e "$target" ] || [ -L "$target" ]; then
+        doctor_bad "${target/#$HOME/\~} exists but is not linked to the repo"
+    else
+        doctor_bad "${target/#$HOME/\~} missing"
+    fi
+}
+
+doctor_cmd() {
+    if command -v "$1" >/dev/null 2>&1; then
+        doctor_ok "$1"
+    else
+        doctor_bad "$1 not installed${2:+ ($2)}"
+    fi
+}
+
+doctor_host_link() {
+    local target="$1"
+    if [ -L "$target" ] && [ -e "$target" ]; then
+        doctor_ok "${target/#$HOME/\~} -> $(basename "$(readlink -f "$target")")"
+    else
+        doctor_bad "${target/#$HOME/\~} host profile not linked"
+    fi
+}
+
+doctor() {
+    local config app item
+
+    echo "Configs"
+    for config in "${CONFIGS[@]}"; do
+        doctor_link "$DOT_FILES_DIR/.config/$config" "$CONFIG_DIR/$config"
+    done
+    for item in init.lua lazy-lock.json lua colors; do
+        doctor_link "$DOT_FILES_DIR/.config/nvim/$item" "$CONFIG_DIR/nvim/$item"
+    done
+
+    echo "Host profiles"
+    doctor_host_link "$CONFIG_DIR/hypr/hosts/local.lua"
+    doctor_host_link "$CONFIG_DIR/hypr/hyprpaper.conf"
+    doctor_host_link "$CONFIG_DIR/hypr/hyprlock.conf"
+
+    echo "Home and bin"
+    for item in "$DOT_FILES_DIR"/home/.[!.]* "$DOT_FILES_DIR"/home/*; do
+        [ -e "$item" ] || continue
+        doctor_link "$item" "$HOME/$(basename "$item")"
+    done
+    for item in "$DOT_FILES_DIR"/bin/*; do
+        [ -e "$item" ] || continue
+        doctor_link "$item" "$BIN_DIR/$(basename "$item")"
+    done
+
+    echo "Apps"
+    for config in "${CONFIGS[@]}"; do
+        app="$(app_for_config "$config")"
+        [ -n "$app" ] && doctor_cmd "$app" "$config"
+    done
+    for app in nvim git fzf fd rg zoxide eza bat cnf; do
+        doctor_cmd "$app"
+    done
+
+    echo "Git"
+    if [ -n "$(git -C "$DOT_FILES_DIR" config filter.scrub.clean)" ]; then
+        doctor_ok "filter.scrub configured"
+    else
+        doctor_bad "filter.scrub not configured (run restore)"
+    fi
+    if [ "$(git -C "$DOT_FILES_DIR" config core.hooksPath)" = ".githooks" ]; then
+        doctor_ok "core.hooksPath = .githooks"
+    else
+        doctor_bad "core.hooksPath not set to .githooks (run restore)"
+    fi
+
+    echo
+    if [ "$DOCTOR_ISSUES" -eq 0 ]; then
+        echo "All good."
+    else
+        echo "$DOCTOR_ISSUES issue(s) found."
+        return 1
+    fi
+}
+
 sync_dotfiles() {
     if is_symlink_managed; then
         echo "Symlink-managed machine: configs already live in the repo via symlinks."
@@ -202,10 +305,14 @@ case "${1:-}" in
         ;;
     restore)
         setup_scrub_filter
+        setup_git_hooks
         restore_dotfiles
         ;;
+    doctor)
+        doctor
+        ;;
     *)
-        echo "Usage: $0 {sync [commit-msg] | restore}"
+        echo "Usage: $0 {sync [commit-msg] | restore | doctor}"
         exit 1
         ;;
 esac

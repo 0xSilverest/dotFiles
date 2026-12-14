@@ -8,7 +8,7 @@
 
 Credit:
 
-Georgi Karadenizov : ![Wallpaper](https://www.artstation.com/artwork/LRPJBP)
+Wallpaper: [Georgi Karadenizov](https://www.artstation.com/artwork/LRPJBP)
 
 ### Tools
 
