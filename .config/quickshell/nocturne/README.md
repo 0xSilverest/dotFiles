@@ -12,6 +12,8 @@ The left crest carries the Makcasa “TWILIGHT SERPENT” wordmark from the SDDM
 
 Volume, mute and device controls affect the real session. Network status follows Ethernet, Wi-Fi or disconnected state, using default-route priority. NetworkManager handles Wi-Fi scanning, saved connections and passwords. Tray icons support activation, context menus, secondary activation and scrolling. The player picker follows an automatically selected playing app or a specific MPRIS player.
 
+Laptops gain a battery reading between the tray and the clock. It appears only when UPower reports a system battery, so desktops and wireless mice never show one. It turns gold on mains power, amber at 20% and red at 10%; hovering gives the time remaining. Clicking it opens power draw, battery health and the saver, balanced and performance modes; Left/Right or H and L switch mode. Modes go through the power profiles interface, provided by tlp-pd on laptops, and performance is hidden where the hardware lacks it. An urgent letter arrives once per discharge at 20%, even during quiet hours.
+
 The separate windowed showcase remains available with `quickshell --no-duplicate --path ~/.config/quickshell/nocturne/shell.qml`. Its workspace buttons simulate selection; everyday bar workspaces use real Hyprland dispatches.
 
 Meta+Shift+Space toggles the player panel. Space plays or pauses, Left/Right changes track, Up/Down cycles player selection, and Escape closes it. The hardware media keys use Nocturne directly. They immediately control the selected player; Auto follows a playing player. Player selection is explicit through Meta+Shift+Space or the bar’s media button. The former Rofi smart-playerctl script is no longer used by those bindings.

@@ -4,8 +4,10 @@ import Quickshell.Hyprland
 import Quickshell.Services.SystemTray
 import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
 import Quickshell.Wayland
 import QtQuick
+import "Battery.js" as Battery
 import "Media.js" as Media
 import "palette"
 
@@ -68,6 +70,38 @@ ShellRoot {
                 return all[i].lastIpcObject.title;
         return "A little space to think.";
     }
+    readonly property var batteryDevice: UPower.displayDevice
+    readonly property bool hasBattery: batteryDevice !== null && batteryDevice.ready && batteryDevice.isLaptopBattery && batteryDevice.isPresent
+    readonly property int batteryPercent: hasBattery ? Math.round(batteryDevice.percentage * 100) : 0
+    readonly property int batteryState: hasBattery ? batteryDevice.state : 0
+    readonly property string batteryGlyph: Battery.glyph(batteryPercent)
+    readonly property string batteryLevel: Battery.level(batteryPercent, batteryState)
+    readonly property string batteryHint: hasBattery ? Battery.describe(batteryPercent, batteryState, batteryDevice.timeToEmpty, batteryDevice.timeToFull) : ""
+    readonly property real batteryWatts: hasBattery ? Math.abs(batteryDevice.changeRate) : 0
+    readonly property int batteryHealth: {
+        var devices = UPower.devices.values;
+        for (var i = 0; i < devices.length; ++i)
+            if (devices[i].isLaptopBattery && devices[i].healthSupported) return Math.round(devices[i].healthPercentage);
+        return 0;
+    }
+    readonly property int powerMode: PowerProfiles.profile
+    readonly property var powerModes: {
+        var modes = [{id:PowerProfile.PowerSaver, name:"Saver"}, {id:PowerProfile.Balanced, name:"Balanced"}];
+        if (PowerProfiles.hasPerformanceProfile) modes.push({id:PowerProfile.Performance, name:"Performance"});
+        return modes;
+    }
+    function setPowerMode(mode) { PowerProfiles.profile = mode; }
+    property bool batteryWarned: false
+    function checkBattery() {
+        if (preview || !hasBattery) return;
+        var next = Battery.warning(batteryPercent, batteryState, batteryWarned);
+        batteryWarned = next.warned;
+        if (next.notify)
+            Quickshell.execDetached(["notify-send", "-a", "Battery", "-u", "critical", "-i", "battery-caution", "Battery low · " + batteryPercent + "%", batteryHint]);
+    }
+    onHasBatteryChanged: Qt.callLater(checkBattery)
+    onBatteryPercentChanged: Qt.callLater(checkBattery)
+    onBatteryStateChanged: Qt.callLater(checkBattery)
     property int cpu: 0
     property int memory: 0
     property real previousTotal: 0

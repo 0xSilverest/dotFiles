@@ -51,6 +51,7 @@ Item {
             case "media": return mediaControl;
             case "wifi": return wifiControl;
             case "tray": return trayControl;
+            case "battery": return batteryControl.visible ? batteryControl : null;
             case "calendar": return clockControl;
         }
         return null;
@@ -403,7 +404,7 @@ Item {
 
         Rectangle {
             id: controlCluster
-            width: root.showcase ? 286 : 394
+            width: root.showcase ? 286 : 394 + (batteryControl.visible ? batteryControl.width + 13.2 : 0)
             height: 46
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
@@ -432,6 +433,42 @@ Item {
                 Glyph { id: mediaControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: "\uf001"; lit: root.selectedDrawer === "media"; hint: "Media players"; onClicked: root.panelRequested("media", this) }
                 Glyph { id: wifiControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: root.context.connectionType === "ethernet" ? "\uef44" : root.context.connectionType === "disconnected" ? "\uf127" : "\uf1eb"; lit: root.context.connectionType === "ethernet" || root.context.connectionType === "wifi"; hint: root.context.connectionLabel || "Network connections"; onClicked: root.panelRequested("wifi", this) }
                 Glyph { id: trayControl; boxSize: 30; iconSize: 14; boxRadius: 10; anchors.verticalCenter: parent.verticalCenter; visible: !root.showcase; text: "\uf141"; hint: "System tray"; onClicked: root.panelRequested("tray", this) }
+                Rectangle { visible: batteryControl.visible; width: 1.2; height: 18; color: Nocturne.plum; anchors.verticalCenter: parent.verticalCenter }
+                Item {
+                    id: batteryControl
+                    readonly property color ink: {
+                        switch (root.context.batteryLevel) {
+                            case "plugged": return root.gold;
+                            case "low": return Nocturne.warning;
+                            case "critical": return Nocturne.error;
+                        }
+                        return root.violet;
+                    }
+                    visible: !root.showcase && root.context.hasBattery === true
+                    width: Math.ceil(batteryIcon.implicitWidth + batteryBolt.implicitWidth + batteryWidest.advanceWidth + batteryRow.spacing * 2) + 8
+                    height: 30
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: "Battery " + root.context.batteryPercent + "%"
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: 10
+                        color: batteryHover.hovered ? Nocturne.surface2 : "transparent"
+                        border.color: root.selectedDrawer === "battery" ? Nocturne.borderActive : "transparent"
+                        Behavior on color { ColorAnimation { duration: 160 } }
+                    }
+                    TextMetrics { id: batteryWidest; text: "100%"; font.family: "Liberation Mono"; font.pixelSize: 11 * root.textScale }
+                    Row {
+                        id: batteryRow
+                        anchors.centerIn: parent
+                        spacing: 5
+                        Text { id: batteryIcon; anchors.verticalCenter: parent.verticalCenter; text: root.context.batteryGlyph || ""; color: batteryControl.ink; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 14 * root.textScale; Behavior on color { ColorAnimation { duration: 160 } } }
+                        Text { id: batteryBolt; anchors.verticalCenter: parent.verticalCenter; visible: root.context.batteryLevel === "plugged"; text: "\uf0e7"; color: batteryControl.ink; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 9 * root.textScale }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: root.context.batteryPercent + "%"; color: batteryControl.ink; font.family: "Liberation Mono"; font.pixelSize: 11 * root.textScale; Behavior on color { ColorAnimation { duration: 160 } } }
+                    }
+                    HoverHandler { id: batteryHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: root.panelRequested("battery", batteryControl) }
+                    HoverHint { visible: batteryHover.hovered; text: root.context.batteryHint || "" }
+                }
                 Rectangle { width: 1.2; height: 18; color: Nocturne.plum; anchors.verticalCenter: parent.verticalCenter }
                 Column {
                     id: clockControl

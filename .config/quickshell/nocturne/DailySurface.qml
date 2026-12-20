@@ -123,6 +123,7 @@ Item {
                     case "output": case "input": return audioPanel;
                     case "wifi": return wifiPanel;
                     case "tray": return trayPanel;
+                    case "battery": return batteryPanel;
                     case "calendar": return calendarPanel;
                 }
                 return null;
@@ -163,6 +164,7 @@ Item {
     Component { id: homePanel; LauncherPanel { context: root.context.launcher; showSessionButtons: true; showModeControls: true; maximumHeight: root.height - (root.exhibit ? 181 : root.desktop ? root.context.barHeight + 53 : 127) } }
     Component { id: audioPanel; AudioPanel { context: root.context; microphone: root.openPanel === "input" } }
     Component { id: wifiPanel; WifiPanel { context: root.context } }
+    Component { id: batteryPanel; BatteryPanel { context: root.context } }
     Component { id: calendarPanel; CalendarPanel { context: root.context } }
     Component {
         id: trayPanel

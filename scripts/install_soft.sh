@@ -83,7 +83,7 @@ flatpaks=(
 )
 
 laptop=(
-    tlp powertop intel-media-driver
+    tlp tlp-pd powertop intel-media-driver upower
 )
 
 creative_suite=(
