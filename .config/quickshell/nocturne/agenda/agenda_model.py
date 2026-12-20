@@ -1,6 +1,7 @@
 import re
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dateutil.rrule import rrulestr
 
@@ -51,14 +52,25 @@ def _event_json(event):
     for key in ("recurrence_id", "dtstamp", "start", "end"):
         data[key] = data[key].isoformat() if data[key] else None
     data["exdates"] = [d.isoformat() for d in event.exdates]
+    data["tz"] = getattr(event.start.tzinfo, "key", None)
     return data
 
 
 def _event_from_json(data):
     data = dict(data)
+    name = data.pop("tz", None)
+    try:
+        zone = ZoneInfo(name) if name else None
+    except (ZoneInfoNotFoundError, ValueError):
+        zone = None
+
+    def load(text):
+        value = datetime.fromisoformat(text)
+        return value.astimezone(zone) if zone else value
+
     for key in ("recurrence_id", "dtstamp", "start", "end"):
-        data[key] = datetime.fromisoformat(data[key]) if data.get(key) else None
-    data["exdates"] = [datetime.fromisoformat(d) for d in data.get("exdates", [])]
+        data[key] = load(data[key]) if data.get(key) else None
+    data["exdates"] = [load(d) for d in data.get("exdates", [])]
     return VEvent(**data)
 
 
@@ -66,6 +78,7 @@ class InviteStore:
     def __init__(self):
         self.records = {}
         self.replies = {}
+        self.zoned = True
 
     @staticmethod
     def key(event):
@@ -107,6 +120,8 @@ class InviteStore:
     def from_json(cls, data):
         store = cls()
         for item in data.get("records", []):
+            if "tz" not in item["event"]:
+                store.zoned = False
             event = _event_from_json(item["event"])
             store.records[cls.key(event)] = {"event": event, "order": item["order"], "cancelled": item["cancelled"]}
         for item in data.get("replies", []):

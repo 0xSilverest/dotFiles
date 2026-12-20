@@ -44,7 +44,7 @@ if [ -d "$SDDM_THEME" ] && [ -d /usr/share/sddm ]; then
     sudo rm -rf /usr/share/sddm/themes/twilight-nocturne
     sudo cp -r "$SDDM_THEME" /usr/share/sddm/themes/twilight-nocturne
     sudo mkdir -p /etc/sddm.conf.d
-    printf '[Theme]\nCurrent=twilight-nocturne\n' | sudo tee /etc/sddm.conf.d/zz-twilight-nocturne.conf > /dev/null
+    printf '[General]\nInputMethod=\n\n[Theme]\nCurrent=twilight-nocturne\n' | sudo tee /etc/sddm.conf.d/zz-twilight-nocturne.conf > /dev/null
 else
     echo "Warning: SDDM or $SDDM_THEME missing, skipping login theme"
 fi

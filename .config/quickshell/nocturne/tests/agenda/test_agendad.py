@@ -268,6 +268,24 @@ class AgendaTest(unittest.TestCase):
         self.assertEqual(out[0]["state"], "indexing")
         self.assertEqual(len(self.snapshot(out)["meetings"]), 1)
 
+    def test_cache_without_zones_rescans_and_keeps_old_records(self):
+        self.add_invite(summary="Weekly", start="20260707T113000", end="20260707T120000", rrule="FREQ=WEEKLY;BYDAY=WE")
+        self.agenda().tick()
+        data = json.loads(self.cache.read_text())
+        for record in data["store"]["records"]:
+            record["event"].pop("tz", None)
+            for key in ("start", "end"):
+                record["event"][key] = datetime.fromisoformat(record["event"][key]).astimezone(timezone(timedelta(hours=2))).isoformat()
+        gone = dict(data["store"]["records"][0])
+        gone["event"] = dict(gone["event"], uid="gone", summary="Gone mail", rrule=None)
+        data["store"]["records"].append(gone)
+        self.cache.write_text(json.dumps(data))
+        meetings = self.snapshot(self.agenda().tick())["meetings"]
+        weekly = [m for m in meetings if m["title"] == "Weekly"]
+        self.assertEqual(datetime.fromisoformat(weekly[0]["start"]), datetime(2026, 12, 9, 11, 30, tzinfo=PARIS))
+        self.assertTrue(self.agenda().store.zoned)
+        self.assertIn("gone", {k[0] for k in self.agenda().store.records})
+
     def test_missing_profile_does_not_crash(self):
         agenda = agendad.Agenda(Path(self.tmp.name) / "nowhere", self.cache, self.state, self.notify, self.clock,
                                 opener=self.opener, thunderbird_running=lambda: False)

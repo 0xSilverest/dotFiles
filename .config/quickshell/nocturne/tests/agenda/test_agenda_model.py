@@ -142,6 +142,20 @@ class StoreTest(unittest.TestCase):
         restored = agenda_model.InviteStore.from_json(json.loads(json.dumps(self.store.to_json())))
         self.assertEqual(agenda_model.expand_invites(restored, START, END), agenda_model.expand_invites(self.store, START, END))
 
+    def test_roundtrip_keeps_zone_across_dst(self):
+        apply(self.store, invite(start="20260707T113000", end="20260707T120000", rrule="FREQ=WEEKLY;BYDAY=TU;UNTIL=20261222T103000Z"), 1)
+        restored = agenda_model.InviteStore.from_json(json.loads(json.dumps(self.store.to_json())))
+        starts = [m["start"] for m in agenda_model.expand_invites(restored, START, END)]
+        self.assertIn(datetime(2026, 12, 15, 11, 30, tzinfo=PARIS), [datetime.fromisoformat(s) for s in starts])
+        self.assertTrue(restored.zoned)
+
+    def test_old_cache_without_zone_flagged(self):
+        apply(self.store, invite(), 1)
+        data = json.loads(json.dumps(self.store.to_json()))
+        for record in data["records"]:
+            record["event"].pop("tz", None)
+        self.assertFalse(agenda_model.InviteStore.from_json(data).zoned)
+
 
 class LinkTest(unittest.TestCase):
     def test_link_teams_meetup_join(self):

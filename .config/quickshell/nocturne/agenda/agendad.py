@@ -91,6 +91,8 @@ class Agenda:
         data = data or {}
         self.marks = {k: _mark_from(v) for k, v in (data.get("marks") or {}).items()}
         self.store = agenda_model.InviteStore.from_json(data.get("store") or {})
+        if not self.store.zoned:
+            self.marks = {}
         self.recent = data.get("recent") or []
         self.order = int(data.get("order") or 0)
         self.gmail_seen = data.get("gmailSeen")
